@@ -1,27 +1,41 @@
 import { cn } from '../../lib/utils'
 
+type BadgeVariant = 'default' | 'success' | 'warning' | 'info' | 'dark'
+
 interface BadgeProps {
   children: React.ReactNode
-  variant?: 'default' | 'success' | 'warning' | 'info'
+  variant?: BadgeVariant
+  /** Show a small status dot before the label. */
+  dot?: boolean
   className?: string
 }
 
-const variants = {
-  default: 'bg-brand-50 text-brand-700 border border-brand-100',
-  success: 'bg-green-50 text-green-700 border border-green-200',
-  warning: 'bg-gold-50 text-gold-600 border border-gold-200',
-  info: 'bg-brand-100 text-brand-600 border border-brand-200',
+const variants: Record<BadgeVariant, string> = {
+  default: 'bg-brand-50 text-brand-600 ring-brand-100',
+  success: 'bg-green-50 text-green-600 ring-green-200',
+  warning: 'bg-gold-50 text-gold-700 ring-gold-200',
+  info: 'bg-violet-50 text-violet-700 ring-violet-200',
+  dark: 'bg-white/10 text-white ring-white/15',
 }
 
-export function Badge({ children, variant = 'default', className }: BadgeProps) {
+const dots: Record<BadgeVariant, string> = {
+  default: 'bg-brand-400',
+  success: 'bg-green-400',
+  warning: 'bg-gold-500',
+  info: 'bg-violet-500',
+  dark: 'bg-gold-300',
+}
+
+export function Badge({ children, variant = 'default', dot, className }: BadgeProps) {
   return (
     <span
       className={cn(
-        'inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold',
+        'inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold ring-1 ring-inset',
         variants[variant],
         className,
       )}
     >
+      {dot && <span className={cn('h-1.5 w-1.5 rounded-full', dots[variant])} aria-hidden />}
       {children}
     </span>
   )

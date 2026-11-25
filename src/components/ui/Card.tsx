@@ -13,12 +13,15 @@ export function Card({ children, className, hover, selected, onClick }: CardProp
 
   return (
     <Component
+      type={onClick ? 'button' : undefined}
       onClick={onClick}
+      aria-pressed={onClick && selected !== undefined ? selected : undefined}
       className={cn(
-        'rounded-2xl border border-border bg-surface-elevated p-6 text-left transition-all duration-200 shadow-sm shadow-brand-900/[0.03]',
-        hover && 'hover:border-brand-300 hover:shadow-md hover:shadow-brand-500/8 cursor-pointer',
-        selected && 'border-brand-500 ring-2 ring-brand-500/20 shadow-md shadow-brand-500/10',
-        onClick && 'w-full',
+        'relative rounded-3xl border border-border bg-surface-elevated p-6 text-left shadow-soft',
+        'transition-[transform,box-shadow,border-color,background-color] duration-300 ease-spring',
+        hover && 'cursor-pointer hover:-translate-y-1 hover:border-brand-200 hover:shadow-lift',
+        selected && 'border-brand-400 bg-brand-50/40 shadow-glow-brand ring-4 ring-brand-400/15',
+        onClick && 'w-full focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300/50',
         className,
       )}
     >
