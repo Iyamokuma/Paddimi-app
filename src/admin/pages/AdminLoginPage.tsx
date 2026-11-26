@@ -1,11 +1,32 @@
 import { useState } from 'react'
-import { Navigate } from 'react-router-dom'
-import { Loader2, Lock } from 'lucide-react'
+import { Link, Navigate } from 'react-router-dom'
+import { Loader2, Lock, ArrowLeft, ShieldAlert, Inbox, FileUp, BellRing } from 'lucide-react'
 import { useAuth } from '../../contexts/AuthContext'
 import { Button } from '../../components/ui/Button'
 import { Input } from '../../components/ui/Input'
 import { Logo } from '../../components/Logo'
+import { Eyebrow } from '../../components/ui/SectionHeading'
 import { isSupabaseConfigured } from '../../lib/supabase'
+
+const highlights = [
+  { icon: Inbox, text: 'Every paid request in one live queue' },
+  { icon: FileUp, text: 'Upload finished documents for download' },
+  { icon: BellRing, text: 'Customers notified by email and SMS' },
+]
+
+function AuroraBackdrop() {
+  return (
+    <>
+      <div className="pointer-events-none absolute inset-0 -z-10 bg-grid mask-radial" />
+      <div className="pointer-events-none absolute inset-0 -z-10 bg-noise" />
+      <div className="pointer-events-none absolute -left-20 top-1/4 -z-10 h-80 w-80 animate-aurora rounded-full bg-violet-600/30 blur-3xl" />
+      <div
+        className="pointer-events-none absolute -right-16 bottom-0 -z-10 h-96 w-96 animate-aurora rounded-full bg-gold-400/20 blur-3xl"
+        style={{ animationDelay: '-6s' }}
+      />
+    </>
+  )
+}
 
 export function AdminLoginPage() {
   const { signIn, user, isAdmin, loading } = useAuth()
@@ -32,67 +53,109 @@ export function AdminLoginPage() {
   // Show access denied if signed in but not admin
   if (!loading && user && !isAdmin) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-gradient-to-br from-[#180d26] via-[#331a4d] to-[#2a1640] p-4">
-        <div className="relative w-full max-w-md rounded-3xl border border-white/10 bg-white p-8 text-center shadow-2xl">
-          <p className="font-semibold text-red-700">Access denied</p>
+      <div className="relative isolate flex min-h-screen items-center justify-center overflow-hidden bg-aurora p-4">
+        <AuroraBackdrop />
+        <div className="w-full max-w-md rounded-[2rem] bg-white p-8 text-center shadow-lift">
+          <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-rose-50 text-rose-500">
+            <ShieldAlert className="h-6 w-6" />
+          </span>
+          <p className="mt-4 font-display text-xl font-semibold text-rose-700">Access denied</p>
           <p className="mt-2 text-sm text-muted">Your account does not have admin privileges.</p>
+          <Link to="/" className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-500 hover:text-brand-600">
+            <ArrowLeft className="h-4 w-4" /> Back to public site
+          </Link>
         </div>
       </div>
     )
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-gradient-to-br from-[#180d26] via-[#331a4d] to-[#2a1640] p-4">
-      <div className="absolute inset-0 pattern-dots opacity-20" />
-      <div className="relative w-full max-w-md">
-        <div className="rounded-3xl border border-white/10 bg-white p-8 shadow-2xl">
-          <div className="mb-6 flex justify-center">
-            <Logo variant="full" linkToHome={false} className="max-h-14" />
-          </div>
-          <div className="text-center">
-            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-50 text-brand-600">
-              <Lock className="h-6 w-6" />
-            </div>
-            <h1 className="mt-4 text-xl font-bold text-foreground">Admin Sign In</h1>
-            <p className="mt-1 text-sm text-muted">Paddimi Multi Concepts backoffice</p>
+    <div className="grid min-h-screen lg:grid-cols-[1.05fr_1fr]">
+      {/* Brand panel */}
+      <div className="relative isolate hidden overflow-hidden bg-aurora p-12 text-white lg:flex lg:flex-col lg:justify-between">
+        <AuroraBackdrop />
+        <Logo variant="compact" tone="light" linkToHome={false} />
+
+        <div className="max-w-lg">
+          <Eyebrow tone="dark">Backoffice</Eyebrow>
+          <h1 className="mt-5 text-5xl font-bold leading-[1.02] text-balance">
+            Fulfil requests, <span className="accent text-gradient-gold">beautifully fast.</span>
+          </h1>
+          <p className="mt-5 text-white/60">
+            Review submissions, deliver finished documents and keep customers updated — all from one place.
+          </p>
+          <ul className="mt-10 space-y-3">
+            {highlights.map((item) => (
+              <li key={item.text} className="flex items-center gap-3 text-sm text-white/80">
+                <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gold-300/15 text-gold-300 ring-1 ring-gold-300/20">
+                  <item.icon className="h-4 w-4" />
+                </span>
+                {item.text}
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <p className="font-mono text-[11px] text-white/35">&copy; {new Date().getFullYear()} Paddimi Multi Concepts</p>
+      </div>
+
+      {/* Form */}
+      <div className="flex items-center justify-center bg-surface px-5 py-12 sm:px-12">
+        <div className="w-full max-w-md">
+          <div className="mb-10 flex justify-center lg:hidden">
+            <Logo variant="compact" linkToHome={false} />
           </div>
 
-          {!isSupabaseConfigured && (
-            <div className="mt-5 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-800">
-              <p className="font-medium">Supabase not connected</p>
-              <p className="mt-1 text-xs">
-                Create a <code className="rounded bg-amber-100 px-1">.env</code> file with{' '}
-                <code className="rounded bg-amber-100 px-1">VITE_SUPABASE_URL</code> and{' '}
-                <code className="rounded bg-amber-100 px-1">VITE_SUPABASE_ANON_KEY</code>.
-                See <code className="rounded bg-amber-100 px-1">SUPABASE_SETUP.md</code>.
-              </p>
-            </div>
-          )}
+          <div className="rounded-[2rem] border border-border bg-white p-7 shadow-lift sm:p-9">
+            <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-ink text-gold-300">
+              <Lock className="h-5 w-5" />
+            </span>
+            <h2 className="mt-5 text-3xl font-bold">Welcome back</h2>
+            <p className="mt-1 text-sm text-muted">Sign in to the Paddimi Multi Concepts backoffice.</p>
 
-          <form onSubmit={handleSubmit} className="mt-6 space-y-4">
-            <Input
-              label="Email"
-              type="email"
-              required
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="you@company.com"
-            />
-            <Input
-              label="Password"
-              type="password"
-              required
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              placeholder="••••••••"
-            />
-            {error && (
-              <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">{error}</p>
+            {!isSupabaseConfigured && (
+              <div className="mt-5 rounded-2xl border border-gold-200 bg-gold-50 p-4 text-sm text-gold-800">
+                <p className="font-semibold">Supabase not connected</p>
+                <p className="mt-1 text-xs">
+                  Create a <code className="rounded bg-gold-100 px-1">.env</code> file with{' '}
+                  <code className="rounded bg-gold-100 px-1">VITE_SUPABASE_URL</code> and{' '}
+                  <code className="rounded bg-gold-100 px-1">VITE_SUPABASE_ANON_KEY</code>.
+                  See <code className="rounded bg-gold-100 px-1">SUPABASE_SETUP.md</code>.
+                </p>
+              </div>
             )}
-            <Button type="submit" className="w-full" disabled={submitting || !isSupabaseConfigured}>
-              {submitting ? <Loader2 className="h-4 w-4 animate-spin" /> : 'Sign in'}
-            </Button>
-          </form>
+
+            <form onSubmit={handleSubmit} className="mt-7 space-y-4">
+              <Input
+                label="Email"
+                type="email"
+                required
+                autoComplete="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="you@company.com"
+              />
+              <Input
+                label="Password"
+                type="password"
+                required
+                autoComplete="current-password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="••••••••"
+              />
+              {error && (
+                <p role="alert" className="rounded-2xl bg-rose-50 px-4 py-3 text-sm text-rose-700 ring-1 ring-rose-200">{error}</p>
+              )}
+              <Button type="submit" variant="dark" size="lg" className="w-full" disabled={submitting || !isSupabaseConfigured}>
+                {submitting ? <Loader2 className="h-4 w-4 animate-spin" /> : 'Sign in'}
+              </Button>
+            </form>
+          </div>
+
+          <Link to="/" className="mt-6 flex items-center justify-center gap-1.5 text-sm font-medium text-muted hover:text-brand-500">
+            <ArrowLeft className="h-4 w-4" /> Back to public site
+          </Link>
         </div>
       </div>
     </div>

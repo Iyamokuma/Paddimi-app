@@ -6,6 +6,7 @@ import { NewspaperRequestPage } from './pages/NewspaperRequestPage'
 import { TrackRequestPage } from './pages/TrackRequestPage'
 import { PrivacyPolicyPage } from './pages/PrivacyPolicyPage'
 import { TermsPage } from './pages/TermsPage'
+import { NotFoundPage } from './pages/NotFoundPage'
 import { AdminGuard } from './admin/AdminGuard'
 import { AdminLayout } from './admin/AdminLayout'
 import { AdminLoginPage } from './admin/pages/AdminLoginPage'
@@ -27,6 +28,7 @@ export default function App() {
           <Route path="track" element={<TrackRequestPage />} />
           <Route path="privacy" element={<PrivacyPolicyPage />} />
           <Route path="terms" element={<TermsPage />} />
+          <Route path="*" element={<NotFoundPage />} />
         </Route>
 
         {/* Admin backoffice */}

@@ -1,32 +1,17 @@
-import type { ReactNode } from 'react'
-import { Link } from 'react-router-dom'
 import { Shield } from 'lucide-react'
-import { PageHeader } from '../components/layout/PageHeader'
-
-function Section({ title, children }: { title: string; children: ReactNode }) {
-  return (
-    <section className="scroll-mt-24">
-      <h2 className="text-lg font-bold text-foreground">{title}</h2>
-      <div className="mt-3 space-y-3 text-sm leading-relaxed text-muted">{children}</div>
-    </section>
-  )
-}
+import { LegalLayout, LegalSection as Section } from '../components/legal/LegalLayout'
 
 export function PrivacyPolicyPage() {
   return (
-    <>
-      <PageHeader
-        title="Data Privacy Statement"
-        description="How Paddimi Multi Concepts collects, uses, and protects your personal data."
-        icon={<Shield className="h-7 w-7" />}
-      />
-
-      <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6 lg:px-8">
-        <p className="text-sm text-muted">
-          <strong className="text-foreground">Last Updated:</strong> July 16, 2026
-        </p>
-
-        <div className="mt-10 space-y-10">
+    <LegalLayout
+      eyebrow="Privacy"
+      icon={<Shield />}
+      title="Data Privacy"
+      accent="Statement."
+      description="How Paddimi Multi Concepts collects, uses, and protects your personal data."
+      lastUpdated="July 16, 2026"
+      related={{ to: '/terms', label: 'Terms & Conditions' }}
+    >
           <Section title="1. Introduction">
             <p>
               PADDIMI MULTI CONCEPTS (&quot;Company,&quot; &quot;We,&quot; &quot;Us,&quot; &quot;Our&quot;) is committed to
@@ -286,14 +271,6 @@ export function PrivacyPolicyPage() {
               </li>
             </ul>
           </Section>
-        </div>
-
-        <div className="mt-12 border-t border-border pt-8">
-          <Link to="/" className="text-sm font-medium text-brand-600 hover:underline">
-            ← Back to home
-          </Link>
-        </div>
-      </div>
-    </>
+    </LegalLayout>
   )
 }

@@ -84,6 +84,7 @@
   --animate-pop: pop 0.5s var(--ease-spring) both;
   --animate-pulse-ring: pulse-ring 2.6s cubic-bezier(0.2, 0.6, 0.4, 1) infinite;
   --animate-scan: scan 5s ease-in-out infinite;
+  --animate-confetti: confetti-fall 3.6s ease-in 2 both;
 
   @keyframes float {
     0%, 100% { transform: translateY(0); }
@@ -122,6 +123,11 @@
     15% { opacity: 1; }
     85% { opacity: 1; }
     100% { transform: translateY(520%); opacity: 0; }
+  }
+  @keyframes confetti-fall {
+    0% { transform: translate3d(0, -12vh, 0) rotate(0deg); opacity: 0; }
+    10% { opacity: 1; }
+    100% { transform: translate3d(40px, 75vh, 0) rotate(560deg); opacity: 0; }
   }
   @keyframes pulse-ring {
     0% { box-shadow: 0 0 0 0 rgb(37 211 102 / 0.55), 0 12px 32px -12px rgb(37 211 102 / 0.6); }
