@@ -1,5 +1,6 @@
 import { Hero } from '../components/home/Hero'
-import { ServiceTicker } from '../components/home/ServiceTicker'
+import { ProductPreview } from '../components/home/ProductPreview'
+import { ScrollStatement } from '../components/home/ScrollStatement'
 import { DownloadSection } from '../components/DownloadSection'
 import { HowItWorks } from '../components/home/HowItWorks'
 import { ServicesShowcase } from '../components/home/ServicesShowcase'
@@ -11,7 +12,8 @@ export function HomePage() {
   return (
     <>
       <Hero />
-      <ServiceTicker />
+      <ProductPreview />
+      <ScrollStatement />
       <DownloadSection />
       <HowItWorks />
       <ServicesShowcase />

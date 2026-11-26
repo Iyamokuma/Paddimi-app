@@ -34,18 +34,24 @@ Tokens, fonts and effect utilities live in `src/index.css` (Tailwind v4 `@theme`
 
 | Role | Font | Utility |
 |------|------|---------|
-| Display headlines | Bricolage Grotesque | `font-display` (default for `h1`–`h3`) |
-| Accent words | Instrument Serif italic | `accent` |
-| Body & UI | Plus Jakarta Sans | `font-sans` |
+| Display headlines | Inter Tight | `font-display` (default for `h1`–`h3`) |
+| Accent words | Inter Tight italic | `accent` |
+| Body & UI | Inter | `font-sans` |
 | Codes & labels | JetBrains Mono | `font-mono` |
+
+Colour: a deep-navy night palette (`ink`) lit by `electric` blue, with indigo `brand` tints for light surfaces. Gold stays in the logo and for "warning" states.
 
 Useful building blocks:
 
-- `buttonClasses({ variant, size })` — style a `<Link>` as a button (variants: `gold`, `primary`, `glass`, `dark`, `whatsapp`, …)
+- `buttonClasses({ variant, size })` — style a `<Link>` as a button (`light` = white pill on dark, `electric` = blue pill on light, plus `primary`, `glass`, `dark`, `whatsapp`, …)
+- `<Starfield>` — twinkling star canvas used behind dark headers (pauses off-screen, still frame for reduced motion)
+- `useScrollProgress(ref)` — writes a 0–1 scroll value to `--p` for scroll-linked CSS effects (the product tilt and word-by-word statement on the homepage)
 - `<CodeInput>` — 4-box redemption-code entry
 - `<Reveal>` — fade-up on scroll (respects `prefers-reduced-motion`)
 - `<SectionHeading>` / `<Eyebrow>` — consistent section titles
-- Backgrounds: `bg-aurora`, `bg-grid`, `bg-grid-light`, `bg-noise`; text: `text-gradient-gold`, `text-gradient-aurora`
+- Backgrounds: `bg-horizon` (homepage hero), `bg-aurora`, `bg-grid`, `bg-noise`; text: `text-gradient-sky`, `text-gradient-brand`
+
+The homepage search (`HeroCommand`) links into the wizards with `?service=<id>` and, for affidavits, `&state=<state>`.
 
 ## Build
 

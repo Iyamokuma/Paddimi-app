@@ -343,7 +343,7 @@ export function NewspaperRequestPage() {
                           </div>
                         ))}
                       </dl>
-                      <div className="flex items-center justify-between bg-gradient-to-r from-brand-50 to-gold-50 px-5 py-5 sm:px-6">
+                      <div className="flex items-center justify-between bg-gradient-to-r from-brand-50 to-electric-50 px-5 py-5 sm:px-6">
                         <span className="font-semibold">Total</span>
                         <span className="font-display text-3xl font-bold tracking-tight text-brand-600">{formatNaira(total)}</span>
                       </div>

@@ -94,7 +94,7 @@ export function TrackRequestPage() {
           onSubmit={handleSearch}
           className="rounded-[2rem] border border-border bg-white p-6 text-center shadow-lift sm:p-10"
         >
-          <label htmlFor="track-code" className="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-gold-600">
+          <label htmlFor="track-code" className="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-electric-600">
             Redemption code
           </label>
           <div className="mt-5 flex justify-center">
@@ -110,7 +110,7 @@ export function TrackRequestPage() {
             />
           </div>
           <Button type="submit" variant="dark" size="lg" className="mt-7 w-full sm:w-auto sm:min-w-56" disabled={code.length < 4 || loading}>
-            {loading ? <><Loader2 className="h-4 w-4 animate-spin" /> Looking it up…</> : <><Radar className="h-4 w-4 text-gold-300" /> Track request</>}
+            {loading ? <><Loader2 className="h-4 w-4 animate-spin" /> Looking it up…</> : <><Radar className="h-4 w-4 text-electric-300" /> Track request</>}
           </Button>
           <p className="mt-4 flex items-center justify-center gap-1.5 text-xs text-muted">
             <Mail className="h-3.5 w-3.5" />
@@ -151,13 +151,13 @@ export function TrackRequestPage() {
               {/* Ticket */}
               <div className="overflow-hidden rounded-[2rem] bg-white shadow-lift ring-1 ring-border">
                 <div className="relative isolate overflow-hidden bg-ink px-6 py-7 text-white sm:px-8">
-                  <div className="pointer-events-none absolute -right-10 -top-16 -z-10 h-48 w-48 rounded-full bg-gold-400/25 blur-3xl" />
+                  <div className="pointer-events-none absolute -right-10 -top-16 -z-10 h-48 w-48 rounded-full bg-electric-400/25 blur-3xl" />
                   <div className="pointer-events-none absolute inset-0 -z-10 bg-grid opacity-50 mask-radial" />
                   <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                     <div>
                       <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-white/50">Redemption code</p>
                       <div className="mt-2 flex items-center gap-3">
-                        <span className="font-mono text-4xl font-bold tracking-[0.25em] text-gold-200">{request.code}</span>
+                        <span className="font-mono text-4xl font-bold tracking-[0.25em] text-electric-200">{request.code}</span>
                         <button
                           type="button"
                           onClick={copyCode}
@@ -200,7 +200,7 @@ export function TrackRequestPage() {
 
               {/* Timeline */}
               <div className="rounded-[2rem] border border-border bg-white p-6 shadow-soft sm:p-8">
-                <h2 className="text-xl font-bold">Progress</h2>
+                <h2 className="text-xl font-semibold">Progress</h2>
                 <ol className="mt-6">
                   {request.timeline.map((item, index) => {
                     const isCurrent = index === currentIndex
@@ -212,11 +212,11 @@ export function TrackRequestPage() {
                             className={cn(
                               'relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition-all',
                               item.completed && 'bg-green-400 text-white shadow-[0_6px_16px_-6px_rgb(61_148_112/0.8)]',
-                              isCurrent && 'bg-ink text-gold-300 ring-4 ring-gold-300/25',
+                              isCurrent && 'bg-ink text-electric-300 ring-4 ring-electric-300/25',
                               !item.completed && !isCurrent && 'border-2 border-border bg-white text-muted',
                             )}
                           >
-                            {isCurrent && <span className="absolute inset-0 animate-ping rounded-full bg-gold-300/30" />}
+                            {isCurrent && <span className="absolute inset-0 animate-ping rounded-full bg-electric-300/30" />}
                             {item.completed ? <CheckCircle2 className="h-4 w-4" /> : <Clock className="h-4 w-4" />}
                           </span>
                           {!isLast && (
@@ -249,7 +249,7 @@ export function TrackRequestPage() {
                     Enter code <strong className="font-mono text-white">{request.code}</strong> on the homepage to download.
                     Reusable for {CODE_VALIDITY}.
                   </p>
-                  <Link to={`/?code=${request.code}#download`} className={buttonClasses({ variant: 'gold', size: 'lg', className: 'mt-6' })}>
+                  <Link to={`/?code=${request.code}#download`} className={buttonClasses({ variant: 'light', size: 'lg', className: 'mt-6' })}>
                     <Download className="h-4 w-4" />
                     Download now
                   </Link>

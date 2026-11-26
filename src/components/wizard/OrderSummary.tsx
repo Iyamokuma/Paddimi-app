@@ -34,17 +34,17 @@ export function OrderSummary({
   return (
     <div className="space-y-4">
       <div className="relative isolate overflow-hidden rounded-[2rem] bg-ink p-6 text-white shadow-lift">
-        <div className="pointer-events-none absolute -right-16 -top-16 -z-10 h-48 w-48 rounded-full bg-gold-400/25 blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-20 -left-10 -z-10 h-48 w-48 rounded-full bg-violet-600/30 blur-3xl" />
+        <div className="pointer-events-none absolute -right-16 -top-16 -z-10 h-48 w-48 rounded-full bg-electric-400/25 blur-3xl" />
+        <div className="pointer-events-none absolute -bottom-20 -left-10 -z-10 h-48 w-48 rounded-full bg-electric-600/30 blur-3xl" />
         <div className="pointer-events-none absolute inset-0 -z-10 bg-grid opacity-50 mask-radial" />
 
         <div className="flex items-center justify-between">
-          <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-gold-300">Order summary</p>
+          <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-electric-300">Order summary</p>
           <span className="rounded-full bg-white/10 px-2.5 py-1 font-mono text-[10px] text-white/70">{progress}%</span>
         </div>
 
         <div className="mt-5 flex items-start gap-3">
-          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl gradient-gold text-ink">
+          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl gradient-electric text-white">
             <Icon className="h-5 w-5" />
           </span>
           <div className="min-w-0">
@@ -57,7 +57,7 @@ export function OrderSummary({
 
         <div className="mt-5 h-1 overflow-hidden rounded-full bg-white/10">
           <div
-            className="h-full rounded-full bg-gradient-to-r from-gold-300 via-gold-200 to-green-300 transition-[width] duration-700 ease-spring"
+            className="h-full rounded-full bg-gradient-to-r from-electric-300 via-electric-200 to-green-300 transition-[width] duration-700 ease-spring"
             style={{ width: `${Math.max(progress, 4)}%` }}
           />
         </div>

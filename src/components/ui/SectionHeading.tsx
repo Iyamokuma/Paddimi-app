@@ -11,13 +11,13 @@ export function Eyebrow({
     <p
       className={cn(
         'inline-flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-[0.22em]',
-        tone === 'dark' ? 'text-gold-300' : 'text-gold-600',
+        tone === 'dark' ? 'text-electric-300' : 'text-electric-600',
         className,
       )}
     >
       <span
         aria-hidden
-        className={cn('h-px w-6', tone === 'dark' ? 'bg-gold-300/70' : 'bg-gold-500/70')}
+        className={cn('h-px w-6', tone === 'dark' ? 'bg-electric-300/70' : 'bg-electric-500/70')}
       />
       {children}
     </p>
@@ -53,7 +53,7 @@ export function SectionHeading({
         {eyebrow && <Eyebrow tone={tone}>{eyebrow}</Eyebrow>}
         <h2
           className={cn(
-            'mt-4 text-4xl font-bold leading-[1.02] text-balance sm:text-5xl',
+            'mt-4 text-4xl font-semibold leading-[1.02] text-balance sm:text-5xl',
             tone === 'dark' ? 'text-white' : 'text-foreground',
           )}
         >

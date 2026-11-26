@@ -99,7 +99,7 @@ export function Faq() {
               >
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4 rounded-xl">
                   <span className="font-display text-lg font-semibold leading-snug">{item.q}</span>
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-50 text-brand-500 transition-all duration-300 group-open:rotate-45 group-open:bg-ink group-open:text-gold-300">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-50 text-brand-500 transition-all duration-300 group-open:rotate-45 group-open:bg-ink group-open:text-electric-300">
                     <Plus className="h-4 w-4" />
                   </span>
                 </summary>

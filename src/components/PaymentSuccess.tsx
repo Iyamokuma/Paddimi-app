@@ -21,7 +21,7 @@ interface PaymentSuccessProps {
 
 const AUTO_REDIRECT_SECONDS = 10
 
-const CONFETTI_COLORS = ['#f2d98f', '#c9a45c', '#a78bfa', '#6fb792', '#ffffff', '#f5f0fb']
+const CONFETTI_COLORS = ['#8fb0ff', '#5e88ff', '#c9d8ff', '#ffffff', '#dcbd70', '#3563f5']
 
 /** Deterministic confetti layout (pure CSS animation, no library). */
 const confetti = Array.from({ length: 28 }, (_, i) => ({
@@ -42,7 +42,7 @@ function CountdownRing({ secondsLeft }: { secondsLeft: number }) {
       <svg viewBox="0 0 40 40" className="absolute inset-0 -rotate-90">
         <circle cx="20" cy="20" r={r} fill="none" stroke="var(--color-border)" strokeWidth="3" />
         <circle
-          cx="20" cy="20" r={r} fill="none" stroke="var(--color-gold-400)" strokeWidth="3" strokeLinecap="round"
+          cx="20" cy="20" r={r} fill="none" stroke="var(--color-electric-400)" strokeWidth="3" strokeLinecap="round"
           strokeDasharray={c} strokeDashoffset={c * (1 - progress)}
           className="transition-[stroke-dashoffset] duration-1000 ease-linear"
         />
@@ -108,8 +108,8 @@ export function PaymentSuccess({
           </div>
 
           <Eyebrow tone="dark" className="mt-8 justify-center">Payment confirmed</Eyebrow>
-          <h1 className="mt-4 text-4xl font-bold leading-[1.02] text-balance sm:text-6xl">
-            You&apos;re all set — <span className="accent text-gradient-gold">it&apos;s on the way.</span>
+          <h1 className="mt-4 text-4xl font-semibold leading-[1.02] text-balance sm:text-6xl">
+            You&apos;re all set — <span className="accent text-gradient-sky">it&apos;s on the way.</span>
           </h1>
           <p className="mx-auto mt-5 max-w-lg text-white/65 sm:text-lg">
             Your {docKind} request for <strong className="text-white">{serviceName}</strong> is confirmed.
@@ -122,7 +122,7 @@ export function PaymentSuccess({
         <div className="overflow-hidden rounded-[2rem] bg-white shadow-lift ring-1 ring-border">
           <div className="flex items-end justify-between gap-4 px-6 pb-6 pt-7 sm:px-8">
             <div>
-              <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-gold-600">Receipt</p>
+              <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-electric-600">Receipt</p>
               <p className="mt-1 font-display text-lg font-semibold leading-snug">{serviceName}</p>
             </div>
             <div className="text-right">
@@ -156,8 +156,8 @@ export function PaymentSuccess({
                 )}
               </div>
             </div>
-            <div className="flex items-start gap-3 rounded-2xl bg-gold-50 p-4">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-gold-600 shadow-soft">
+            <div className="flex items-start gap-3 rounded-2xl bg-electric-50 p-4">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-electric-600 shadow-soft">
                 <Clock className="h-5 w-5" />
               </span>
               <div>
@@ -174,11 +174,11 @@ export function PaymentSuccess({
 
         {/* What happens next */}
         <div className="mt-6 rounded-[2rem] border border-border bg-white p-6 shadow-soft sm:p-8">
-          <h2 className="text-xl font-bold">What happens next?</h2>
+          <h2 className="text-xl font-semibold">What happens next?</h2>
           <ol className="mt-5 space-y-4">
             {nextSteps.map((text, i) => (
               <li key={text} className="flex items-start gap-4">
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-ink font-mono text-xs font-bold text-gold-300">
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-ink font-mono text-xs font-bold text-electric-300">
                   {i + 1}
                 </span>
                 <p className="pt-1.5 text-sm text-muted">{text}</p>
@@ -188,7 +188,7 @@ export function PaymentSuccess({
         </div>
 
         <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:justify-center">
-          <Link to="/track" className={buttonClasses({ variant: 'gold', size: 'lg', className: 'w-full sm:w-auto' })}>
+          <Link to="/track" className={buttonClasses({ variant: 'light', size: 'lg', className: 'w-full sm:w-auto' })}>
             Track my request
             <ArrowRight className="h-4 w-4" />
           </Link>

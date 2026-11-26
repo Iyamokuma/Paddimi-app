@@ -33,7 +33,7 @@ function PhoneMock() {
             </div>
           ))}
         </div>
-        <div className="mt-4 flex items-center justify-center gap-1.5 rounded-full gradient-gold py-2.5 text-xs font-bold text-ink">
+        <div className="mt-4 flex items-center justify-center gap-1.5 rounded-full gradient-electric py-2.5 text-xs font-bold text-white">
           Pay {samplePrice}
         </div>
       </div>
@@ -50,8 +50,8 @@ function TimerRing() {
       <svg viewBox="0 0 120 120" className="h-full w-full -rotate-90">
         <defs>
           <linearGradient id="timer-grad" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#f2d98f" />
-            <stop offset="100%" stopColor="#6fb792" />
+            <stop offset="0%" stopColor="#c9d8ff" />
+            <stop offset="100%" stopColor="#3563f5" />
           </linearGradient>
         </defs>
         <circle cx="60" cy="60" r={r} fill="none" stroke="rgb(255 255 255 / 0.1)" strokeWidth="8" />
@@ -84,10 +84,10 @@ export function WhyPaddimi() {
         <div className="mt-14 grid gap-4 lg:grid-cols-6 lg:grid-rows-[auto_auto_auto]">
           {/* A — no account */}
           <Reveal className="lg:col-span-4 lg:row-span-2">
-            <div className="group relative flex h-full flex-col overflow-hidden rounded-[2rem] border border-brand-100 bg-gradient-to-br from-brand-50 via-white to-gold-50 p-8 sm:p-10 lg:flex-row lg:items-center lg:gap-6">
+            <div className="group relative flex h-full flex-col overflow-hidden rounded-[2rem] border border-brand-100 bg-gradient-to-br from-brand-50 via-white to-electric-50 p-8 sm:p-10 lg:flex-row lg:items-center lg:gap-6">
               <div className="pointer-events-none absolute inset-0 bg-dots-light opacity-50 mask-radial" />
               <div className="relative lg:max-w-[55%]">
-                <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-ink text-gold-300">
+                <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-ink text-electric-300">
                   <UserX className="h-5 w-5" />
                 </span>
                 <h3 className="mt-6 text-3xl font-bold leading-tight sm:text-4xl">
@@ -117,9 +117,9 @@ export function WhyPaddimi() {
           {/* B — turnaround */}
           <Reveal className="lg:col-span-2" delay={100}>
             <div className="relative flex h-full items-center justify-between gap-4 overflow-hidden rounded-[2rem] bg-ink p-7 text-white">
-              <div className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full bg-green-500/50 blur-3xl" />
+              <div className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full bg-electric-500/50 blur-3xl" />
               <div className="relative">
-                <h3 className="text-2xl font-bold leading-tight">Ready in a <span className="accent text-gradient-gold">tea break.</span></h3>
+                <h3 className="text-2xl font-bold leading-tight">Ready in a <span className="accent text-gradient-sky">tea break.</span></h3>
                 <p className="mt-2 text-sm text-white/55">Sworn affidavits, typically {AFFIDAVIT_TURNAROUND} after payment.</p>
               </div>
               <div className="relative shrink-0"><TimerRing /></div>
@@ -150,7 +150,7 @@ export function WhyPaddimi() {
 
           {/* D — code validity */}
           <Reveal className="lg:col-span-2" delay={80}>
-            <div className="flex h-full flex-col justify-between rounded-[2rem] bg-gradient-to-br from-gold-100 to-gold-50 p-7 ring-1 ring-gold-200">
+            <div className="flex h-full flex-col justify-between rounded-[2rem] bg-gradient-to-br from-electric-100 to-electric-50 p-7 ring-1 ring-electric-200">
               <div className="flex gap-2" aria-hidden>
                 {['K', '7', 'Q', '2'].map((c, i) => (
                   <span
@@ -164,7 +164,7 @@ export function WhyPaddimi() {
               </div>
               <div className="mt-6">
                 <h3 className="text-2xl font-bold leading-tight">One code, {CODE_VALIDITY}.</h3>
-                <p className="mt-2 text-sm text-gold-800/80">Re-download your document as often as you need while your code is valid.</p>
+                <p className="mt-2 text-sm text-electric-700/80">Re-download your document as often as you need while your code is valid.</p>
               </div>
             </div>
           </Reveal>

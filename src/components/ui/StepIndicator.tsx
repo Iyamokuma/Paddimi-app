@@ -19,7 +19,7 @@ export function StepIndicator({ steps, currentStep }: StepIndicatorProps) {
       {/* Mobile: segmented progress bar */}
       <div className="sm:hidden">
         <div className="flex items-baseline justify-between gap-3">
-          <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-gold-600">
+          <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-electric-600">
             Step {currentStep} / {steps.length}
           </span>
           <span className="truncate font-display text-sm font-semibold">{current?.label}</span>
@@ -31,7 +31,7 @@ export function StepIndicator({ steps, currentStep }: StepIndicatorProps) {
               className={cn(
                 'h-1.5 flex-1 rounded-full transition-colors duration-500',
                 step.id < currentStep && 'bg-green-300',
-                step.id === currentStep && 'bg-gradient-to-r from-brand-400 to-violet-500',
+                step.id === currentStep && 'bg-gradient-to-r from-electric-400 to-electric-600',
                 step.id > currentStep && 'bg-brand-100',
               )}
             />
@@ -67,7 +67,7 @@ export function StepIndicator({ steps, currentStep }: StepIndicatorProps) {
                 className={cn(
                   'relative z-10 flex h-9 w-9 items-center justify-center rounded-full font-mono text-sm font-bold transition-all duration-500 ease-spring',
                   isCompleted && 'bg-green-400 text-white shadow-[0_6px_16px_-6px_rgb(61_148_112/0.8)]',
-                  isCurrent && 'scale-110 bg-ink text-gold-300 ring-4 ring-brand-400/20',
+                  isCurrent && 'scale-110 bg-ink text-electric-300 ring-4 ring-brand-400/20',
                   !reached && 'border-2 border-border bg-white text-muted',
                 )}
               >

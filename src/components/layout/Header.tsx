@@ -1,16 +1,19 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink } from 'react-router-dom'
 import { Menu, X, ArrowRight, ArrowUpRight, MessageCircle } from 'lucide-react'
+import { Starfield } from '../ui/Starfield'
 import { cn } from '../../lib/utils'
 import { buttonClasses } from '../ui/buttonStyles'
 import { Logo } from '../Logo'
 import { getWhatsAppLink, WHATSAPP_DISPLAY } from '../../config/contact'
+import { AFFIDAVIT_TURNAROUND } from '../../data/services'
 
 const navLinks = [
-  { to: '/affidavit', label: 'Affidavits', hint: 'Sworn in 15 minutes' },
+  { to: '/affidavit', label: 'Affidavits', hint: `Ready in ${AFFIDAVIT_TURNAROUND}` },
   { to: '/newspaper', label: 'Publications', hint: 'Newspaper notices' },
   { to: '/track', label: 'Track', hint: 'Check your status' },
   { to: '/#download', label: 'Download', hint: 'Redeem your code', hash: true },
+  { to: '/#faq', label: 'FAQ', hint: 'Quick answers', hash: true, wide: true },
 ]
 
 export function Header() {
@@ -41,24 +44,27 @@ export function Header() {
 
   return (
     <>
-      <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-4 print:hidden">
+      <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 print:hidden">
         <div
           className={cn(
-            'mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 rounded-full border pl-3 pr-2 transition-all duration-500 ease-spring sm:pl-4',
+            'relative mx-auto flex h-16 items-center justify-between gap-4 rounded-full border transition-all duration-500 ease-spring',
             scrolled
-              ? 'border-white/10 bg-ink/80 shadow-[0_24px_48px_-24px_rgb(0_0_0/0.7)] backdrop-blur-xl'
-              : 'border-transparent bg-transparent',
+              ? 'max-w-6xl border-white/10 bg-ink/75 pl-4 pr-2 shadow-[0_24px_48px_-24px_rgb(0_0_0/0.7)] backdrop-blur-xl'
+              : 'max-w-7xl border-transparent bg-transparent px-1 sm:px-3',
           )}
         >
           <Logo variant="compact" tone="light" />
 
-          <nav aria-label="Main" className="hidden items-center gap-1 rounded-full bg-white/[0.04] p-1 ring-1 ring-white/10 lg:flex">
+          <nav aria-label="Main" className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-1 lg:flex">
             {navLinks.map((link) =>
               link.hash ? (
                 <Link
                   key={link.to}
                   to={link.to}
-                  className="rounded-full px-4 py-2 text-sm font-medium text-white/70 transition-colors hover:bg-white/8 hover:text-white"
+                  className={cn(
+                    'rounded-full px-4 py-2 text-[15px] font-medium text-white/75 transition-colors hover:text-white',
+                    link.wide && 'hidden xl:inline-flex',
+                  )}
                 >
                   {link.label}
                 </Link>
@@ -68,10 +74,10 @@ export function Header() {
                   to={link.to}
                   className={({ isActive }) =>
                     cn(
-                      'rounded-full px-4 py-2 text-sm font-medium transition-all duration-300',
+                      'relative rounded-full px-4 py-2 text-[15px] font-medium transition-colors',
                       isActive
-                        ? 'bg-white text-ink shadow-[0_6px_16px_-6px_rgb(255_255_255/0.4)]'
-                        : 'text-white/70 hover:bg-white/8 hover:text-white',
+                        ? 'text-white after:absolute after:bottom-0.5 after:left-1/2 after:h-1 after:w-1 after:-translate-x-1/2 after:rounded-full after:bg-electric-300'
+                        : 'text-white/75 hover:text-white',
                     )
                   }
                 >
@@ -87,19 +93,19 @@ export function Header() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`Chat on WhatsApp (${WHATSAPP_DISPLAY})`}
-              className="flex h-11 w-11 items-center justify-center rounded-full text-white/80 ring-1 ring-white/15 transition hover:bg-[#25D366] hover:text-white hover:ring-[#25D366]"
+              className="inline-flex h-11 items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-3.5 text-sm font-medium text-white backdrop-blur-md transition hover:border-white/30 hover:bg-white/10 xl:px-5"
             >
-              <MessageCircle className="h-[18px] w-[18px]" />
+              <MessageCircle className="h-4 w-4 text-[#25D366]" />
+              <span className="hidden xl:inline">Get in touch</span>
             </a>
-            <Link to="/affidavit" className={buttonClasses({ variant: 'gold', size: 'md' })}>
+            <Link to="/affidavit" className={buttonClasses({ variant: 'light', size: 'md' })}>
               Get started
-              <ArrowRight className="h-4 w-4 transition-transform group-hover/btn:translate-x-0.5" />
             </Link>
           </div>
 
           <button
             type="button"
-            className="flex h-11 w-11 items-center justify-center rounded-full bg-white/8 text-white ring-1 ring-white/15 transition hover:bg-white/15 lg:hidden"
+            className="flex h-11 w-11 items-center justify-center rounded-full bg-white/8 text-white ring-1 ring-white/15 backdrop-blur-md transition hover:bg-white/15 lg:hidden"
             onClick={() => setMobileOpen(true)}
             aria-label="Open menu"
             aria-expanded={mobileOpen}
@@ -118,7 +124,7 @@ export function Header() {
           aria-label="Menu"
           className="fixed inset-0 z-[60] flex flex-col overflow-y-auto bg-aurora text-white lg:hidden"
         >
-          <div className="pointer-events-none absolute inset-0 bg-grid mask-radial" />
+          <Starfield streaks={4} fadeFrom={0.85} />
           <div className="pointer-events-none absolute inset-0 bg-noise" />
 
           <div className="relative flex items-center justify-between px-6 pt-6">
@@ -143,13 +149,13 @@ export function Header() {
                 className="group flex animate-fade-up items-center justify-between border-b border-white/10 py-5"
               >
                 <span className="flex items-baseline gap-4">
-                  <span className="font-mono text-xs text-gold-300">0{i + 1}</span>
+                  <span className="font-mono text-xs text-electric-300">0{i + 1}</span>
                   <span>
-                    <span className="block font-display text-4xl font-semibold tracking-tight">{link.label}</span>
+                    <span className="block font-display text-4xl font-medium tracking-[-0.04em]">{link.label}</span>
                     <span className="mt-1 block text-sm text-white/50">{link.hint}</span>
                   </span>
                 </span>
-                <ArrowUpRight className="h-6 w-6 text-white/40 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-gold-300" />
+                <ArrowUpRight className="h-6 w-6 text-white/40 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-electric-300" />
               </Link>
             ))}
           </nav>
@@ -158,7 +164,7 @@ export function Header() {
             className="relative mt-auto animate-fade-up space-y-3 px-6 pb-10 pt-10"
             style={{ animationDelay: '400ms' }}
           >
-            <Link to="/affidavit" onClick={close} className={buttonClasses({ variant: 'gold', size: 'xl', className: 'w-full' })}>
+            <Link to="/affidavit" onClick={close} className={buttonClasses({ variant: 'light', size: 'xl', className: 'w-full' })}>
               Start my affidavit
               <ArrowRight className="h-5 w-5" />
             </Link>
