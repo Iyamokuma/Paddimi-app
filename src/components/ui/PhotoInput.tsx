@@ -142,7 +142,7 @@ export function PhotoInput({
           </span>
           <p className="mt-4 font-display text-base font-semibold text-foreground">Take a photo with your phone</p>
           <p className="mt-1 flex items-center gap-1.5 text-xs text-muted">
-            <Sun className="h-3.5 w-3.5 text-gold-500" />
+            <Sun className="h-3.5 w-3.5 text-electric-500" />
             Use the front camera in good lighting
           </p>
           <Button type="button" size="md" className="mt-5" onClick={openPhoneCamera} disabled={processing}>

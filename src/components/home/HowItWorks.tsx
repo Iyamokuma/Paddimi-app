@@ -10,19 +10,19 @@ const steps = [
     icon: MousePointerClick,
     title: 'Choose your service',
     desc: `Pick from ${affidavitServices.length} affidavit types or ${newspaperServices.length} newspaper publications.`,
-    tint: 'from-violet-500 to-brand-500',
+    tint: 'from-brand-400 to-brand-500',
   },
   {
     icon: FilePen,
     title: 'Fill in & pay',
     desc: 'Enter the exact details required, add a photo or documents, then pay by card, transfer or USSD.',
-    tint: 'from-brand-400 to-brand-600',
+    tint: 'from-indigo-400 to-indigo-600',
   },
   {
     icon: MailCheck,
     title: 'Get your code',
     desc: 'A 4-character redemption code lands in your email — and by SMS if you add a phone number.',
-    tint: 'from-gold-400 to-gold-600',
+    tint: 'from-electric-400 to-electric-600',
   },
   {
     icon: Download,
@@ -50,7 +50,7 @@ export function HowItWorks() {
         <div className="relative mt-16">
           <div
             aria-hidden
-            className="absolute left-[12%] right-[12%] top-12 hidden h-px bg-gradient-to-r from-violet-300 via-gold-300 to-green-300 lg:block"
+            className="absolute left-[12%] right-[12%] top-12 hidden h-px bg-gradient-to-r from-brand-200 via-electric-300 to-green-300 lg:block"
           />
           <ol className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {steps.map((step, i) => (
@@ -62,7 +62,7 @@ export function HowItWorks() {
                     >
                       <step.icon className="h-6 w-6" />
                     </span>
-                    <span className="font-mono text-4xl font-bold text-brand-100 transition-colors group-hover:text-gold-200">
+                    <span className="font-mono text-4xl font-bold text-brand-100 transition-colors group-hover:text-electric-200">
                       0{i + 1}
                     </span>
                   </div>
@@ -75,7 +75,7 @@ export function HowItWorks() {
         </div>
 
         <Reveal delay={200}>
-          <div className="mt-12 flex flex-col items-center justify-between gap-5 rounded-3xl border border-brand-100 bg-gradient-to-r from-brand-50 via-white to-gold-50 p-6 text-center sm:flex-row sm:p-7 sm:text-left">
+          <div className="mt-12 flex flex-col items-center justify-between gap-5 rounded-3xl border border-brand-100 bg-gradient-to-r from-brand-50 via-white to-electric-50 p-6 text-center sm:flex-row sm:p-7 sm:text-left">
             <div>
               <p className="font-display text-xl font-semibold">Ready to begin?</p>
               <p className="mt-1 text-sm text-muted">Affidavits are ready in about {AFFIDAVIT_TURNAROUND} after payment.</p>

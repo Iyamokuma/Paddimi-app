@@ -44,8 +44,11 @@ const statesSentence = COVERED_STATES.join(', ').replace(/, ([^,]*)$/, ' and $1'
 export function AffidavitRequestPage() {
   const [searchParams] = useSearchParams()
   const [step, setStep] = useState(1)
-  const [coveredState, setCoveredState] = useState('')
-  // Deep links from the homepage (/affidavit?service=…) preselect a type.
+  // Deep links from the homepage (/affidavit?service=…&state=…) preselect the state and type.
+  const [coveredState, setCoveredState] = useState(() => {
+    const state = searchParams.get('state')
+    return state && (COVERED_STATES as readonly string[]).includes(state) ? state : ''
+  })
   const [selectedService, setSelectedService] = useState(() => {
     const id = searchParams.get('service')
     return id && affidavitServices.some((s) => s.id === id) ? id : ''
@@ -309,7 +312,7 @@ export function AffidavitRequestPage() {
                         onClick={() => selectService('customized-affidavit')}
                         className="mt-5 inline-flex items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-ink-3"
                       >
-                        <Wand2 className="h-4 w-4 text-gold-300" />
+                        <Wand2 className="h-4 w-4 text-electric-300" />
                         Use Customized Affidavit
                       </button>
                     </div>
@@ -388,7 +391,7 @@ export function AffidavitRequestPage() {
                           </div>
                         ))}
                       </dl>
-                      <div className="flex items-center justify-between bg-gradient-to-r from-brand-50 to-gold-50 px-5 py-5 sm:px-6">
+                      <div className="flex items-center justify-between bg-gradient-to-r from-brand-50 to-electric-50 px-5 py-5 sm:px-6">
                         <span className="font-semibold">Total</span>
                         <span className="font-display text-3xl font-bold tracking-tight text-brand-600">{formatNaira(total)}</span>
                       </div>

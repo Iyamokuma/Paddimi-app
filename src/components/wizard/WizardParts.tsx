@@ -11,7 +11,7 @@ export function StepHeading({
   return (
     <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
       <div>
-        <h2 className="text-2xl font-bold leading-tight sm:text-[1.75rem]">{title}</h2>
+        <h2 className="text-2xl font-semibold leading-tight sm:text-[1.75rem]">{title}</h2>
         {description && <p className="mt-1.5 text-sm leading-relaxed text-muted">{description}</p>}
       </div>
       {aside && <div className="shrink-0">{aside}</div>}
@@ -75,7 +75,7 @@ export function ChoiceTile({ selected, onSelect, title, subtitle, meta, icon: Ic
       onClick={onSelect}
       className={cn(
         'group relative flex w-full flex-col items-start rounded-3xl border-2 p-5 text-left transition-all duration-300 ease-spring hover:-translate-y-0.5',
-        'focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300/50',
+        'focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-electric-300/50',
         selected
           ? 'border-brand-400 bg-brand-50/70 shadow-glow-brand'
           : 'border-border bg-white hover:border-brand-200 hover:shadow-soft',
@@ -122,7 +122,7 @@ export function ServiceOption({
       onClick={onSelect}
       className={cn(
         'group flex w-full items-start gap-4 rounded-3xl border-2 p-4 text-left transition-all duration-300 ease-spring hover:-translate-y-0.5 sm:p-5',
-        'focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300/50',
+        'focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-electric-300/50',
         selected
           ? 'border-brand-400 bg-brand-50/70 shadow-glow-brand'
           : 'border-border bg-white hover:border-brand-200 hover:shadow-soft',

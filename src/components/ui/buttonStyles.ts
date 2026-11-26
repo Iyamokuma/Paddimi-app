@@ -6,6 +6,8 @@ export type ButtonVariant =
   | 'outline'
   | 'ghost'
   | 'gold'
+  | 'light'
+  | 'electric'
   | 'glass'
   | 'dark'
   | 'whatsapp'
@@ -17,7 +19,7 @@ const base = [
   'group/btn inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full font-semibold',
   'transition-[transform,box-shadow,background-color,border-color,color,opacity] duration-300 ease-spring',
   'hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98]',
-  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400 focus-visible:ring-offset-2 focus-visible:ring-offset-transparent',
+  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-400 focus-visible:ring-offset-2 focus-visible:ring-offset-transparent',
   'disabled:pointer-events-none disabled:opacity-45 disabled:shadow-none',
 ].join(' ')
 
@@ -34,6 +36,18 @@ const variants: Record<ButtonVariant, string> = {
     'shine gradient-gold text-brand-900',
     'shadow-[inset_0_1px_0_rgb(255_255_255/0.5),0_10px_28px_-10px_rgb(201_164_92/0.75)]',
     'hover:shadow-[inset_0_1px_0_rgb(255_255_255/0.6),0_18px_38px_-12px_rgb(201_164_92/0.9)]',
+  ].join(' '),
+  // White pill — the primary CTA on dark / night backgrounds.
+  light: [
+    'bg-white text-ink',
+    'shadow-[inset_0_-1px_0_rgb(3_6_26/0.08),0_10px_30px_-12px_rgb(188_207_255/0.55)]',
+    'hover:bg-electric-50 hover:shadow-[inset_0_-1px_0_rgb(3_6_26/0.08),0_16px_40px_-12px_rgb(188_207_255/0.75)]',
+  ].join(' '),
+  // Electric-blue pill — the primary CTA on light backgrounds.
+  electric: [
+    'shine bg-gradient-to-b from-electric-400 to-electric-600 text-white',
+    'shadow-[inset_0_1px_0_rgb(255_255_255/0.28),0_12px_30px_-12px_rgb(53_99_245/0.75)]',
+    'hover:shadow-[inset_0_1px_0_rgb(255_255_255/0.32),0_18px_40px_-12px_rgb(53_99_245/0.9)]',
   ].join(' '),
   glass: 'glass-dark text-white hover:bg-white/12 hover:border-white/25',
   dark: [

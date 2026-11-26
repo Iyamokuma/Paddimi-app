@@ -41,7 +41,7 @@ function AffidavitGrid() {
             >
               {custom && (
                 <>
-                  <div className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full bg-gold-400/30 blur-2xl" />
+                  <div className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full bg-electric-400/30 blur-2xl" />
                   <div className="pointer-events-none absolute inset-0 bg-grid opacity-60 mask-radial" />
                 </>
               )}
@@ -50,7 +50,7 @@ function AffidavitGrid() {
                   className={cn(
                     'flex h-12 w-12 items-center justify-center rounded-2xl transition-all duration-500 ease-spring group-hover:-rotate-6',
                     custom
-                      ? 'gradient-gold text-ink'
+                      ? 'gradient-electric text-white'
                       : 'bg-brand-50 text-brand-500 group-hover:bg-brand-500 group-hover:text-white',
                   )}
                 >
@@ -59,7 +59,7 @@ function AffidavitGrid() {
                 <span
                   className={cn(
                     'flex h-9 w-9 items-center justify-center rounded-full opacity-0 transition-all duration-300 group-hover:opacity-100',
-                    custom ? 'bg-white/10 text-gold-200' : 'bg-gold-50 text-gold-700',
+                    custom ? 'bg-white/10 text-electric-200' : 'bg-electric-50 text-electric-700',
                   )}
                 >
                   <ArrowUpRight className="h-4 w-4" />
@@ -69,7 +69,7 @@ function AffidavitGrid() {
               <p
                 className={cn(
                   'relative mt-5 font-mono text-[10px] font-semibold uppercase tracking-[0.2em]',
-                  custom ? 'text-gold-300' : 'text-muted',
+                  custom ? 'text-electric-300' : 'text-muted',
                 )}
               >
                 {custom ? 'Can’t find yours?' : prefix ?? 'Affidavit'}
@@ -115,10 +115,10 @@ function NewspaperGrid() {
           <Reveal as="li" key={service.id} delay={(i % 3) * 70}>
             <Link
               to={`/newspaper?service=${service.id}`}
-              className="group relative flex h-full flex-col rounded-3xl border border-border bg-white p-6 shadow-soft transition-all duration-500 ease-spring hover:-translate-y-1 hover:border-gold-200 hover:shadow-lift"
+              className="group relative flex h-full flex-col rounded-3xl border border-border bg-white p-6 shadow-soft transition-all duration-500 ease-spring hover:-translate-y-1 hover:border-electric-200 hover:shadow-lift"
             >
               <div className="flex items-start justify-between">
-                <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gold-50 text-gold-700 transition-all duration-500 ease-spring group-hover:-rotate-6 group-hover:bg-gold-400 group-hover:text-ink">
+                <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-electric-50 text-electric-700 transition-all duration-500 ease-spring group-hover:-rotate-6 group-hover:bg-electric-400 group-hover:text-ink">
                   <Icon className="h-5 w-5" />
                 </span>
                 <span className="font-display text-2xl font-bold tracking-tight text-brand-600">
@@ -154,23 +154,23 @@ function NewspaperGrid() {
       })}
 
       <Reveal as="li" delay={140}>
-        <div className="relative flex h-full flex-col justify-between overflow-hidden rounded-3xl border border-dashed border-gold-300 bg-gold-50/60 p-6">
+        <div className="relative flex h-full flex-col justify-between overflow-hidden rounded-3xl border border-dashed border-electric-300 bg-electric-50/60 p-6">
           <div>
-            <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-gold-700 shadow-soft">
+            <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-electric-700 shadow-soft">
               <Info className="h-5 w-5" />
             </span>
             <h3 className="mt-5 text-lg font-semibold">Where we publish</h3>
             <ul className="mt-3 space-y-2">
               {NEWSPAPER_OPTIONS.map((paper) => (
                 <li key={paper.value} className="flex items-center gap-2 font-display text-xl font-semibold text-brand-600">
-                  <span className="h-1.5 w-1.5 rounded-full bg-gold-500" />
+                  <span className="h-1.5 w-1.5 rounded-full bg-electric-500" />
                   {paper.label}
                 </li>
               ))}
             </ul>
           </div>
           {NEWSPAPER_OPTIONS.some((paper) => paper.value === 'the-guardian') && (
-            <p className="mt-5 text-xs leading-relaxed text-gold-800">
+            <p className="mt-5 text-xs leading-relaxed text-electric-700">
               Heads-up: The Guardian publishes name-change notices on Wednesdays and Saturdays only.
             </p>
           )}
@@ -212,7 +212,7 @@ export function ServicesShowcase() {
                     <span
                       className={cn(
                         'rounded-full px-1.5 py-0.5 font-mono text-[10px]',
-                        tab === t.id ? 'bg-gold-300 text-ink' : 'bg-brand-50 text-brand-500',
+                        tab === t.id ? 'bg-electric-300 text-ink' : 'bg-brand-50 text-brand-500',
                       )}
                     >
                       {t.count}

@@ -70,17 +70,17 @@ export function DownloadSection() {
       <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <Reveal>
           <div className="relative isolate overflow-hidden rounded-[2.5rem] bg-ink p-7 text-white shadow-lift sm:p-12 lg:p-14">
-            <div className="pointer-events-none absolute -right-24 -top-24 -z-10 h-80 w-80 rounded-full bg-gold-400/25 blur-3xl" />
-            <div className="pointer-events-none absolute -bottom-32 -left-20 -z-10 h-96 w-96 rounded-full bg-violet-600/30 blur-3xl" />
+            <div className="pointer-events-none absolute -right-24 -top-24 -z-10 h-80 w-80 rounded-full bg-electric-400/25 blur-3xl" />
+            <div className="pointer-events-none absolute -bottom-32 -left-20 -z-10 h-96 w-96 rounded-full bg-electric-600/30 blur-3xl" />
             <div className="pointer-events-none absolute inset-0 -z-10 bg-grid opacity-70 mask-radial" />
             <div className="pointer-events-none absolute inset-0 -z-10 bg-noise" />
 
             <div className="grid gap-10 lg:grid-cols-[1fr_auto] lg:items-center lg:gap-16">
               <div>
                 <Eyebrow tone="dark">Redeem your code</Eyebrow>
-                <h2 className="mt-4 text-4xl font-bold leading-[1.04] text-balance sm:text-5xl">
+                <h2 className="mt-4 text-4xl font-semibold leading-[1.04] text-balance sm:text-5xl">
                   Got a code?{' '}
-                  <span className="accent text-gradient-gold">Unlock your document.</span>
+                  <span className="accent text-gradient-sky">Unlock your document.</span>
                 </h2>
                 <p className="mt-5 max-w-md leading-relaxed text-white/60">
                   Enter the 4-character redemption code from your email or SMS to download your
@@ -92,7 +92,7 @@ export function DownloadSection() {
                       key={perk.label}
                       className="inline-flex items-center gap-2 rounded-full bg-white/[0.06] px-3.5 py-2 text-xs font-medium text-white/75 ring-1 ring-white/10"
                     >
-                      <perk.icon className="h-3.5 w-3.5 text-gold-300" />
+                      <perk.icon className="h-3.5 w-3.5 text-electric-300" />
                       {perk.label}
                     </li>
                   ))}
@@ -126,7 +126,7 @@ export function DownloadSection() {
 
                 <Button
                   type="submit"
-                  variant="gold"
+                  variant="light"
                   size="lg"
                   className="mt-6 w-full"
                   disabled={code.length < 4 || loading}
@@ -150,15 +150,15 @@ export function DownloadSection() {
                   )}
 
                   {request && !request.downloadAvailable && (
-                    <div className="mt-5 flex items-start gap-3 rounded-2xl bg-gold-400/10 p-4 text-left ring-1 ring-gold-300/30">
-                      <Loader2 className="mt-0.5 h-5 w-5 shrink-0 animate-spin text-gold-300" />
+                    <div className="mt-5 flex items-start gap-3 rounded-2xl bg-electric-400/10 p-4 text-left ring-1 ring-electric-300/30">
+                      <Loader2 className="mt-0.5 h-5 w-5 shrink-0 animate-spin text-electric-300" />
                       <div>
-                        <p className="text-sm font-semibold text-gold-100">Still processing</p>
-                        <p className="mt-0.5 text-xs font-medium text-gold-100/90">{request.serviceName}</p>
-                        <p className="mt-1 text-xs leading-relaxed text-gold-100/70">
+                        <p className="text-sm font-semibold text-electric-100">Still processing</p>
+                        <p className="mt-0.5 text-xs font-medium text-electric-100/90">{request.serviceName}</p>
+                        <p className="mt-1 text-xs leading-relaxed text-electric-100/70">
                           Your {request.category === 'newspaper' ? 'publication' : 'affidavit'} is not ready yet.
                           We'll email you when it's done — then come back and enter{' '}
-                          <span className="font-mono font-semibold text-gold-100">{request.code}</span> to download.
+                          <span className="font-mono font-semibold text-electric-100">{request.code}</span> to download.
                         </p>
                       </div>
                     </div>
@@ -202,7 +202,7 @@ export function DownloadSection() {
 
                 <p className="mt-5 text-center text-xs text-white/45">
                   Lost your code?{' '}
-                  <Link to="/track" className="font-semibold text-white/75 underline-offset-4 hover:text-gold-200 hover:underline">
+                  <Link to="/track" className="font-semibold text-white/75 underline-offset-4 hover:text-electric-200 hover:underline">
                     Track a request
                   </Link>{' '}
                   or{' '}
@@ -210,7 +210,7 @@ export function DownloadSection() {
                     href={getWhatsAppLink('Hello Paddimi, I need help finding my redemption code.')}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="font-semibold text-white/75 underline-offset-4 hover:text-gold-200 hover:underline"
+                    className="font-semibold text-white/75 underline-offset-4 hover:text-electric-200 hover:underline"
                   >
                     ask on WhatsApp
                   </a>

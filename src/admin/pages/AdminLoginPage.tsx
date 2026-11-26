@@ -78,7 +78,7 @@ export function AdminLoginPage() {
 
         <div className="max-w-lg">
           <Eyebrow tone="dark">Backoffice</Eyebrow>
-          <h1 className="mt-5 text-5xl font-bold leading-[1.02] text-balance">
+          <h1 className="mt-5 text-5xl font-semibold leading-[1.02] text-balance">
             Fulfil requests, <span className="accent text-gradient-gold">beautifully fast.</span>
           </h1>
           <p className="mt-5 text-white/60">
@@ -110,7 +110,7 @@ export function AdminLoginPage() {
             <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-ink text-gold-300">
               <Lock className="h-5 w-5" />
             </span>
-            <h2 className="mt-5 text-3xl font-bold">Welcome back</h2>
+            <h2 className="mt-5 text-3xl font-semibold">Welcome back</h2>
             <p className="mt-1 text-sm text-muted">Sign in to the Paddimi Multi Concepts backoffice.</p>
 
             {!isSupabaseConfigured && (
