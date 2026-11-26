@@ -7,7 +7,6 @@ export type ButtonVariant =
   | 'ghost'
   | 'gold'
   | 'light'
-  | 'electric'
   | 'glass'
   | 'dark'
   | 'whatsapp'
@@ -19,15 +18,15 @@ const base = [
   'group/btn inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full font-semibold',
   'transition-[transform,box-shadow,background-color,border-color,color,opacity] duration-300 ease-spring',
   'hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98]',
-  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-400 focus-visible:ring-offset-2 focus-visible:ring-offset-transparent',
+  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-400 focus-visible:ring-offset-2 focus-visible:ring-offset-transparent',
   'disabled:pointer-events-none disabled:opacity-45 disabled:shadow-none',
 ].join(' ')
 
 const variants: Record<ButtonVariant, string> = {
   primary: [
-    'bg-gradient-to-b from-brand-400 to-brand-500 text-white',
-    'shadow-[inset_0_1px_0_rgb(255_255_255/0.18),0_10px_24px_-12px_rgb(59_30_84/0.8)]',
-    'hover:shadow-[inset_0_1px_0_rgb(255_255_255/0.22),0_16px_32px_-12px_rgb(124_58_237/0.6)]',
+    'bg-gradient-to-b from-brand-400 to-brand-600 text-white',
+    'shadow-[inset_0_1px_0_rgb(255_255_255/0.18),0_10px_24px_-12px_rgb(55_31_78/0.8)]',
+    'hover:shadow-[inset_0_1px_0_rgb(255_255_255/0.22),0_16px_32px_-12px_rgb(55_31_78/0.7)]',
   ].join(' '),
   secondary: 'border border-brand-100 bg-brand-50 text-brand-600 hover:border-brand-200 hover:bg-brand-100',
   outline: 'border border-border bg-white text-foreground shadow-soft hover:border-brand-300 hover:text-brand-600',
@@ -40,14 +39,8 @@ const variants: Record<ButtonVariant, string> = {
   // White pill — the primary CTA on dark / night backgrounds.
   light: [
     'bg-white text-ink',
-    'shadow-[inset_0_-1px_0_rgb(3_6_26/0.08),0_10px_30px_-12px_rgb(188_207_255/0.55)]',
-    'hover:bg-electric-50 hover:shadow-[inset_0_-1px_0_rgb(3_6_26/0.08),0_16px_40px_-12px_rgb(188_207_255/0.75)]',
-  ].join(' '),
-  // Electric-blue pill — the primary CTA on light backgrounds.
-  electric: [
-    'shine bg-gradient-to-b from-electric-400 to-electric-600 text-white',
-    'shadow-[inset_0_1px_0_rgb(255_255_255/0.28),0_12px_30px_-12px_rgb(53_99_245/0.75)]',
-    'hover:shadow-[inset_0_1px_0_rgb(255_255_255/0.32),0_18px_40px_-12px_rgb(53_99_245/0.9)]',
+    'shadow-[inset_0_-1px_0_rgb(18_10_27/0.08),0_10px_30px_-12px_rgb(212_198_226/0.45)]',
+    'hover:bg-brand-50 hover:shadow-[inset_0_-1px_0_rgb(18_10_27/0.08),0_16px_40px_-12px_rgb(212_198_226/0.6)]',
   ].join(' '),
   glass: 'glass-dark text-white hover:bg-white/12 hover:border-white/25',
   dark: [
@@ -55,7 +48,7 @@ const variants: Record<ButtonVariant, string> = {
     'shadow-[inset_0_1px_0_rgb(255_255_255/0.12),0_10px_24px_-12px_rgb(13_7_22/0.8)]',
     'hover:bg-ink-3',
   ].join(' '),
-  whatsapp: 'bg-[#25D366] text-white shadow-glow-green hover:bg-[#1EBE5A]',
+  whatsapp: 'bg-green-600 text-white shadow-glow-green hover:bg-green-700',
   success: 'bg-gradient-to-b from-green-300 to-green-400 text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.25),0_12px_28px_-12px_rgb(61_148_112/0.8)] hover:from-green-300 hover:to-green-300',
 }
 

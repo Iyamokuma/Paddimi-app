@@ -34,17 +34,17 @@ export function OrderSummary({
   return (
     <div className="space-y-4">
       <div className="relative isolate overflow-hidden rounded-[2rem] bg-ink p-6 text-white shadow-lift">
-        <div className="pointer-events-none absolute -right-16 -top-16 -z-10 h-48 w-48 rounded-full bg-electric-400/25 blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-20 -left-10 -z-10 h-48 w-48 rounded-full bg-electric-600/30 blur-3xl" />
+        <div className="pointer-events-none absolute -right-16 -top-16 -z-10 h-48 w-48 rounded-full bg-green-400/25 blur-3xl" />
+        <div className="pointer-events-none absolute -bottom-20 -left-10 -z-10 h-48 w-48 rounded-full bg-green-600/30 blur-3xl" />
         <div className="pointer-events-none absolute inset-0 -z-10 bg-grid opacity-50 mask-radial" />
 
         <div className="flex items-center justify-between">
-          <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-electric-300">Order summary</p>
+          <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-green-300">Order summary</p>
           <span className="rounded-full bg-white/10 px-2.5 py-1 font-mono text-[10px] text-white/70">{progress}%</span>
         </div>
 
         <div className="mt-5 flex items-start gap-3">
-          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl gradient-electric text-white">
+          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl gradient-brand text-white">
             <Icon className="h-5 w-5" />
           </span>
           <div className="min-w-0">
@@ -57,7 +57,7 @@ export function OrderSummary({
 
         <div className="mt-5 h-1 overflow-hidden rounded-full bg-white/10">
           <div
-            className="h-full rounded-full bg-gradient-to-r from-electric-300 via-electric-200 to-green-300 transition-[width] duration-700 ease-spring"
+            className="h-full rounded-full bg-gradient-to-r from-green-300 via-green-200 to-green-300 transition-[width] duration-700 ease-spring"
             style={{ width: `${Math.max(progress, 4)}%` }}
           />
         </div>
@@ -96,16 +96,16 @@ export function OrderSummary({
         href={getWhatsAppLink()}
         target="_blank"
         rel="noopener noreferrer"
-        className="group flex items-center gap-3 rounded-3xl border border-border bg-white p-4 shadow-soft transition hover:border-[#25D366]/40 hover:shadow-lift"
+        className="group flex items-center gap-3 rounded-3xl border border-border bg-white p-4 shadow-soft transition hover:border-green-600/40 hover:shadow-lift"
       >
-        <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-[#25D366] text-white">
+        <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-green-600 text-white">
           <MessageCircle className="h-5 w-5" />
         </span>
         <span className="flex-1">
           <span className="block text-sm font-semibold">Need a hand?</span>
           <span className="block text-xs text-muted">Chat with us on WhatsApp</span>
         </span>
-        <ArrowUpRight className="h-4 w-4 text-muted transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#25D366]" />
+        <ArrowUpRight className="h-4 w-4 text-muted transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-green-600" />
       </a>
     </div>
   )

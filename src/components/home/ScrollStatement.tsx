@@ -6,7 +6,7 @@ import {
   affidavitServices, newspaperServices, AFFIDAVIT_TURNAROUND, NEWSPAPER_TURNAROUND,
 } from '../../data/services'
 
-/** Words wrapped in [brackets] get the electric highlight once lit. */
+/** Words wrapped in [brackets] get the brand gradient once lit. */
 const STATEMENT = `Getting an affidavit used to mean a day off work, a long queue at the court and a second trip to collect it. Paddimi puts the whole thing [on your phone]: choose a service, pay securely, and download your document in [${AFFIDAVIT_TURNAROUND}.]`
 
 // "[on your phone]:" → highlighted words, with trailing punctuation kept on the last one.
@@ -65,7 +65,7 @@ export function ScrollStatement() {
               <dt className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted">{stat.label}</dt>
               <dd className="mt-3 font-display text-4xl font-semibold tracking-[-0.04em] text-ink sm:text-5xl">
                 {stat.value}
-                {stat.unit && <span className="accent ml-2 text-2xl font-medium text-electric-500 sm:text-3xl">{stat.unit}</span>}
+                {stat.unit && <span className="accent ml-2 text-2xl font-medium text-green-500 sm:text-3xl">{stat.unit}</span>}
               </dd>
             </Reveal>
           ))}

@@ -27,7 +27,7 @@ export function Logo({ variant = 'full', tone = 'dark', className, linkToHome = 
           <span
             className={cn(
               'flex h-10 w-10 shrink-0 items-center justify-center rounded-[0.9rem] bg-white transition-transform duration-500 ease-spring group-hover/logo:-rotate-6 group-hover/logo:scale-105',
-              light ? 'shadow-[0_8px_24px_-8px_rgb(201_164_92/0.6)]' : 'shadow-soft ring-1 ring-brand-100',
+              light ? 'shadow-[0_8px_24px_-10px_rgb(0_0_0/0.5)]' : 'shadow-soft ring-1 ring-brand-100',
             )}
           >
             <img src="/logo-icon.png" alt="" aria-hidden className="h-7 w-auto object-contain" />
@@ -44,7 +44,7 @@ export function Logo({ variant = 'full', tone = 'dark', className, linkToHome = 
             <span
               className={cn(
                 'mt-1 block font-mono text-[9px] font-medium uppercase tracking-[0.28em]',
-                light ? 'text-gold-300' : 'text-gold-600',
+                light ? 'text-white/55' : 'text-green-600',
               )}
             >
               Multi Concepts
@@ -68,7 +68,7 @@ export function Logo({ variant = 'full', tone = 'dark', className, linkToHome = 
       <Link
         to="/"
         aria-label="Paddimi Multi Concepts — home"
-        className="group/logo inline-flex shrink-0 items-center rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400 focus-visible:ring-offset-2"
+        className="group/logo inline-flex shrink-0 items-center rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-400 focus-visible:ring-offset-2"
       >
         {content}
       </Link>
