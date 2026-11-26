@@ -116,9 +116,8 @@ export function Footer() {
 
         <div className="mt-16 h-px bg-gradient-to-r from-transparent via-white/15 to-transparent" />
 
-        <div className="flex flex-col items-center justify-between gap-3 py-8 text-xs text-white/45 sm:flex-row">
+        <div className="flex items-center justify-center py-8 text-xs text-white/45 sm:justify-start">
           <p>&copy; {new Date().getFullYear()} Paddimi Multi Concepts. All rights reserved.</p>
-          <p className="font-mono">Built by timzdigital</p>
         </div>
       </div>
 
