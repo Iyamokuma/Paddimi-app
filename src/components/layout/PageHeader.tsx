@@ -6,25 +6,77 @@ interface PageHeaderProps {
   description?: string
   icon?: ReactNode
   className?: string
+  /** Small mono label shown in a chip above the title. */
+  eyebrow?: string
+  /** Words appended to the title in the italic serif accent style. */
+  accent?: string
+  children?: ReactNode
 }
 
-export function PageHeader({ title, description, icon, className }: PageHeaderProps) {
+export function PageHeader({
+  title, description, icon, className, eyebrow, accent, children,
+}: PageHeaderProps) {
   return (
-    <div className={cn('gradient-hero relative overflow-hidden -mx-4 px-4 py-12 sm:-mx-6 sm:px-6 sm:py-14 lg:-mx-8 lg:px-8', className)}>
-      <div className="absolute inset-0 pattern-dots opacity-20" />
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_30%,rgba(197,160,89,0.1),transparent_50%)]" />
-      <div className="relative mx-auto max-w-4xl text-center">
-        {icon && (
-          <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-white/10 text-gold-400 ring-1 ring-white/10 backdrop-blur-sm">
-            {icon}
+    <section
+      className={cn(
+        'relative isolate overflow-hidden bg-aurora pb-24 pt-32 text-white sm:pb-32 sm:pt-40',
+        className,
+      )}
+    >
+      <div className="pointer-events-none absolute inset-0 -z-10 bg-grid mask-radial" />
+      <div className="pointer-events-none absolute inset-0 -z-10 bg-noise" />
+      <div className="pointer-events-none absolute -left-24 top-10 -z-10 h-72 w-72 animate-aurora rounded-full bg-violet-500/25 blur-3xl" />
+      <div
+        className="pointer-events-none absolute -right-16 bottom-0 -z-10 h-80 w-80 animate-aurora rounded-full bg-gold-400/20 blur-3xl"
+        style={{ animationDelay: '-6s' }}
+      />
+
+      <div className="relative mx-auto max-w-4xl px-4 text-center sm:px-6">
+        {eyebrow ? (
+          <span className="inline-flex animate-fade-up items-center gap-2 rounded-full glass-dark py-1.5 pl-2 pr-4 font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-white/80">
+            {icon && (
+              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-gold-300/15 text-gold-300 [&>svg]:h-3.5 [&>svg]:w-3.5">
+                {icon}
+              </span>
+            )}
+            {eyebrow}
+          </span>
+        ) : (
+          icon && (
+            <span className="mx-auto flex h-14 w-14 animate-fade-up items-center justify-center rounded-2xl border-gradient glass-dark text-gold-300">
+              {icon}
+            </span>
+          )
+        )}
+
+        <h1
+          className="mt-6 animate-fade-up text-4xl font-bold leading-[1.02] text-balance sm:text-6xl"
+          style={{ animationDelay: '80ms' }}
+        >
+          {title}
+          {accent && (
+            <>
+              {' '}
+              <span className="accent text-gradient-gold">{accent}</span>
+            </>
+          )}
+        </h1>
+
+        {description && (
+          <p
+            className="mx-auto mt-5 max-w-xl animate-fade-up text-base leading-relaxed text-white/65 text-pretty sm:text-lg"
+            style={{ animationDelay: '160ms' }}
+          >
+            {description}
+          </p>
+        )}
+
+        {children && (
+          <div className="animate-fade-up" style={{ animationDelay: '240ms' }}>
+            {children}
           </div>
         )}
-        <h1 className="text-3xl font-bold text-white sm:text-4xl">{title}</h1>
-        <div className="gold-line mx-auto mt-4 w-20 opacity-50" />
-        {description && (
-          <p className="mx-auto mt-4 max-w-lg text-brand-100/75">{description}</p>
-        )}
       </div>
-    </div>
+    </section>
   )
 }
