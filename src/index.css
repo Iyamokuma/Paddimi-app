@@ -82,6 +82,7 @@
   --animate-gradient-pan: gradient-pan 6s ease infinite alternate;
   --animate-spin-slow: spin 14s linear infinite;
   --animate-pop: pop 0.5s var(--ease-spring) both;
+  --animate-pulse-ring: pulse-ring 2.6s cubic-bezier(0.2, 0.6, 0.4, 1) infinite;
 
   @keyframes float {
     0%, 100% { transform: translateY(0); }
@@ -115,6 +116,10 @@
     0% { opacity: 0; transform: scale(0.6); }
     100% { opacity: 1; transform: scale(1); }
   }
+  @keyframes pulse-ring {
+    0% { box-shadow: 0 0 0 0 rgb(37 211 102 / 0.55), 0 12px 32px -12px rgb(37 211 102 / 0.6); }
+    70%, 100% { box-shadow: 0 0 0 16px rgb(37 211 102 / 0), 0 12px 32px -12px rgb(37 211 102 / 0.6); }
+  }
 }
 
 @layer base {
@@ -134,6 +139,11 @@
 
   h1, h2 {
     letter-spacing: -0.025em;
+  }
+
+  /* Keep anchor targets clear of the fixed floating header. */
+  [id] {
+    scroll-margin-top: 6.5rem;
   }
 
   ::selection {

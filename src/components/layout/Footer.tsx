@@ -1,83 +1,134 @@
 import { Link } from 'react-router-dom'
+import { ArrowUpRight, MessageCircle, ShieldCheck } from 'lucide-react'
 import { Logo } from '../Logo'
+import { buttonClasses } from '../ui/buttonStyles'
 import { getWhatsAppLink, WHATSAPP_DISPLAY } from '../../config/contact'
+import { affidavitServices, AFFIDAVIT_TURNAROUND } from '../../data/services'
 
-const affidavitTypes = [
-  'Change of Name',
-  'Rearrangement of Name',
-  'Correction of Name',
-  'Correction of Date of Birth',
-  'Confirmation of Name',
-  'Age Declaration',
-  'Declaration of Marriage',
-  'Affidavit of Death',
-  'Loss of SIM Card',
-  'Change of Vehicle Plate',
-  'Change of Engine Number',
+const shortName = (name: string) => name.replace(/^Affidavit (of|for) /, '')
+
+const serviceLinks = [
+  { to: '/affidavit', label: 'Request an affidavit' },
+  { to: '/newspaper', label: 'Newspaper publication' },
+  { to: '/track', label: 'Track a request' },
+  { to: '/#download', label: 'Download a document' },
 ]
+
+const legalLinks = [
+  { to: '/privacy', label: 'Privacy Policy' },
+  { to: '/terms', label: 'Terms & Conditions' },
+]
+
+function FooterHeading({ children }: { children: React.ReactNode }) {
+  return (
+    <h3 className="mb-5 font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-gold-300">
+      {children}
+    </h3>
+  )
+}
 
 export function Footer() {
   return (
-    <footer className="gradient-hero relative overflow-hidden text-white">
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_80%,rgba(197,160,89,0.08),transparent_50%)]" />
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_80%_20%,rgba(255,255,255,0.03),transparent_40%)]" />
+    <footer className="relative overflow-hidden bg-ink text-white print:hidden">
+      <div className="pointer-events-none absolute -left-40 top-0 h-[28rem] w-[28rem] rounded-full bg-violet-600/20 blur-[120px]" />
+      <div className="pointer-events-none absolute -right-32 bottom-20 h-[24rem] w-[24rem] rounded-full bg-green-500/40 blur-[120px]" />
+      <div className="pointer-events-none absolute inset-0 bg-grid opacity-60 mask-fade-b" />
+      <div className="pointer-events-none absolute inset-0 bg-noise" />
 
-      <div className="relative mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
-        <div className="grid gap-12 md:grid-cols-3">
-          <div className="md:col-span-1">
-            <div className="inline-block rounded-2xl bg-white/95 px-4 py-3 shadow-lg">
-              <Logo variant="full" linkToHome={false} className="max-h-16" />
-            </div>
-            <p className="mt-5 text-sm leading-relaxed text-brand-100/70">
-              Digital affidavits and newspaper publications — delivered electronically across Nigeria.
+      <div className="relative mx-auto max-w-7xl px-4 pt-20 sm:px-6 lg:px-8">
+        <div className="grid gap-12 lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            <Logo variant="compact" tone="light" />
+            <p className="mt-6 max-w-sm text-sm leading-relaxed text-white/60">
+              Genuine affidavits and newspaper publications — requested from your phone,
+              delivered electronically across Nigeria. Affidavits ready in {AFFIDAVIT_TURNAROUND}.
             </p>
+
+            <div className="mt-8 max-w-sm rounded-3xl border-gradient glass-dark p-5">
+              <div className="flex items-center gap-3">
+                <span className="relative flex h-11 w-11 items-center justify-center rounded-2xl bg-[#25D366] shadow-glow-green">
+                  <MessageCircle className="h-5 w-5" />
+                  <span className="absolute -right-0.5 -top-0.5 h-3 w-3 rounded-full border-2 border-ink bg-green-300" />
+                </span>
+                <div>
+                  <p className="text-sm font-semibold">Talk to a real person</p>
+                  <p className="font-mono text-xs text-white/55">{WHATSAPP_DISPLAY}</p>
+                </div>
+              </div>
+              <a
+                href={getWhatsAppLink()}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={buttonClasses({ variant: 'whatsapp', size: 'md', className: 'mt-4 w-full' })}
+              >
+                Chat on WhatsApp
+                <ArrowUpRight className="h-4 w-4" />
+              </a>
+            </div>
           </div>
 
-          <div>
-            <h4 className="mb-4 text-xs font-semibold uppercase tracking-[0.15em] text-gold-400">Services</h4>
-            <ul className="space-y-2.5 text-sm text-brand-100/70">
-              <li><Link to="/affidavit" className="transition-colors hover:text-gold-300">Request Affidavit</Link></li>
-              <li><Link to="/newspaper" className="transition-colors hover:text-gold-300">Newspaper Publication</Link></li>
-              <li><Link to="/track" className="transition-colors hover:text-gold-300">Track Request</Link></li>
-              <li><a href="/#download" className="transition-colors hover:text-gold-300">Download Document</a></li>
-              <li>
-                <a href={getWhatsAppLink()} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-gold-300">
-                  Chat on WhatsApp ({WHATSAPP_DISPLAY})
-                </a>
-              </li>
-            </ul>
-          </div>
-
-          <div>
-            <h4 className="mb-4 text-xs font-semibold uppercase tracking-[0.15em] text-gold-400">Affidavit Types</h4>
-            <ul className="space-y-2 text-sm text-brand-100/70">
-              {affidavitTypes.map((type) => (
-                <li key={type}>{type}</li>
+          <div className="lg:col-span-2">
+            <FooterHeading>Services</FooterHeading>
+            <ul className="space-y-3 text-sm">
+              {serviceLinks.map((link) => (
+                <li key={link.to}>
+                  <Link to={link.to} className="text-white/65 transition-colors hover:text-gold-200">
+                    {link.label}
+                  </Link>
+                </li>
               ))}
             </ul>
           </div>
-        </div>
 
-        <div className="gold-line mt-12 opacity-40" />
-
-        <div className="mt-8 flex flex-col items-center justify-between gap-4 sm:flex-row">
-          <div className="flex flex-col items-center gap-2 sm:items-start">
-            <p className="text-xs text-brand-200/50">
-              &copy; {new Date().getFullYear()} Paddimi Multi Concepts. All rights reserved.
-            </p>
-            <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 sm:justify-start">
-              <Link to="/privacy" className="text-xs text-brand-200/70 transition-colors hover:text-gold-300">
-                Privacy Policy
-              </Link>
-              <Link to="/terms" className="text-xs text-brand-200/70 transition-colors hover:text-gold-300">
-                Terms &amp; Conditions
-              </Link>
-            </div>
+          <div className="lg:col-span-4">
+            <FooterHeading>Affidavit types</FooterHeading>
+            <ul className="grid grid-cols-1 gap-x-6 gap-y-3 text-sm sm:grid-cols-2">
+              {affidavitServices.map((service) => (
+                <li key={service.id}>
+                  <Link
+                    to={`/affidavit?service=${service.id}`}
+                    className="text-white/65 transition-colors hover:text-gold-200"
+                  >
+                    {shortName(service.name)}
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
-          <p className="text-xs text-brand-200/50">
-            Built by timzdigital
-          </p>
+
+          <div className="lg:col-span-2">
+            <FooterHeading>Legal</FooterHeading>
+            <ul className="space-y-3 text-sm">
+              {legalLinks.map((link) => (
+                <li key={link.to}>
+                  <Link to={link.to} className="text-white/65 transition-colors hover:text-gold-200">
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-6 flex items-start gap-2 text-xs leading-relaxed text-white/45">
+              <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-green-300" />
+              Personal data handled in line with the Nigeria Data Protection Act 2023.
+            </p>
+          </div>
         </div>
+
+        <div className="mt-16 h-px bg-gradient-to-r from-transparent via-white/15 to-transparent" />
+
+        <div className="flex flex-col items-center justify-between gap-3 py-8 text-xs text-white/45 sm:flex-row">
+          <p>&copy; {new Date().getFullYear()} Paddimi Multi Concepts. All rights reserved.</p>
+          <p className="font-mono">Built by timzdigital</p>
+        </div>
+      </div>
+
+      <div aria-hidden className="pointer-events-none relative -mb-[4vw] select-none overflow-hidden">
+        <p
+          className="text-center font-display text-[21vw] font-extrabold leading-[0.8] tracking-tight text-transparent"
+          style={{ WebkitTextStroke: '1px rgb(255 255 255 / 0.09)' }}
+        >
+          PADDIMI
+        </p>
       </div>
     </footer>
   )

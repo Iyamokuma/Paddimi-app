@@ -42,7 +42,7 @@ export function HomePage() {
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_25%_50%,rgba(197,160,89,0.12),transparent_55%)]" />
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_85%_15%,rgba(255,255,255,0.04),transparent_40%)]" />
 
-        <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8 lg:py-28">
+        <div className="relative mx-auto max-w-7xl px-4 pb-16 pt-32 sm:px-6 sm:pb-24 sm:pt-40 lg:px-8 lg:pb-28">
           <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
             <div>
               <div className="mb-6 flex flex-col gap-2 sm:inline-flex sm:flex-row sm:items-stretch sm:overflow-hidden sm:rounded-full sm:border sm:border-white/15 sm:bg-white/5 sm:backdrop-blur-md">
