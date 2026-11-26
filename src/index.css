@@ -359,6 +359,14 @@
   transform: none;
 }
 
+/* ---- Floating WhatsApp button vs. sticky mobile action bars ------------- */
+
+@media (max-width: 1023.98px) {
+  body[data-sticky-cta] .wa-fab {
+    bottom: calc(5.75rem + env(safe-area-inset-bottom));
+  }
+}
+
 /* ---- Motion safety ------------------------------------------------------ */
 
 @media (prefers-reduced-motion: reduce) {
