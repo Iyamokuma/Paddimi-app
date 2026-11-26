@@ -44,7 +44,7 @@ export function PaymentProviderPicker({ options, value, onChange, loading }: Pay
               onClick={() => onChange(option.id)}
               className={cn(
                 'flex items-center gap-4 rounded-3xl border-2 p-4 text-left transition-all duration-300 ease-spring',
-                'focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-electric-300/50',
+                'focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-green-300/50',
                 selected
                   ? 'border-brand-400 bg-brand-50/70 shadow-glow-brand'
                   : 'border-border bg-white hover:-translate-y-0.5 hover:border-brand-200',
@@ -53,7 +53,7 @@ export function PaymentProviderPicker({ options, value, onChange, loading }: Pay
               <span
                 className={cn(
                   'flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl transition-colors',
-                  selected ? 'bg-ink text-electric-300' : 'bg-brand-50 text-brand-500',
+                  selected ? 'bg-ink text-green-300' : 'bg-brand-50 text-brand-500',
                 )}
               >
                 <CreditCard className="h-5 w-5" />

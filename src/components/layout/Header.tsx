@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink } from 'react-router-dom'
 import { Menu, X, ArrowRight, ArrowUpRight, MessageCircle } from 'lucide-react'
-import { Starfield } from '../ui/Starfield'
 import { cn } from '../../lib/utils'
 import { buttonClasses } from '../ui/buttonStyles'
 import { Logo } from '../Logo'
@@ -76,7 +75,7 @@ export function Header() {
                     cn(
                       'relative rounded-full px-4 py-2 text-[15px] font-medium transition-colors',
                       isActive
-                        ? 'text-white after:absolute after:bottom-0.5 after:left-1/2 after:h-1 after:w-1 after:-translate-x-1/2 after:rounded-full after:bg-electric-300'
+                        ? 'text-white after:absolute after:bottom-0.5 after:left-1/2 after:h-1 after:w-1 after:-translate-x-1/2 after:rounded-full after:bg-green-300'
                         : 'text-white/75 hover:text-white',
                     )
                   }
@@ -95,7 +94,7 @@ export function Header() {
               aria-label={`Chat on WhatsApp (${WHATSAPP_DISPLAY})`}
               className="inline-flex h-11 items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-3.5 text-sm font-medium text-white backdrop-blur-md transition hover:border-white/30 hover:bg-white/10 xl:px-5"
             >
-              <MessageCircle className="h-4 w-4 text-[#25D366]" />
+              <MessageCircle className="h-4 w-4 text-green-300" />
               <span className="hidden xl:inline">Get in touch</span>
             </a>
             <Link to="/affidavit" className={buttonClasses({ variant: 'light', size: 'md' })}>
@@ -124,7 +123,6 @@ export function Header() {
           aria-label="Menu"
           className="fixed inset-0 z-[60] flex flex-col overflow-y-auto bg-aurora text-white lg:hidden"
         >
-          <Starfield streaks={4} fadeFrom={0.85} />
           <div className="pointer-events-none absolute inset-0 bg-noise" />
 
           <div className="relative flex items-center justify-between px-6 pt-6">
@@ -149,13 +147,13 @@ export function Header() {
                 className="group flex animate-fade-up items-center justify-between border-b border-white/10 py-5"
               >
                 <span className="flex items-baseline gap-4">
-                  <span className="font-mono text-xs text-electric-300">0{i + 1}</span>
+                  <span className="font-mono text-xs text-green-300">0{i + 1}</span>
                   <span>
                     <span className="block font-display text-4xl font-medium tracking-[-0.04em]">{link.label}</span>
                     <span className="mt-1 block text-sm text-white/50">{link.hint}</span>
                   </span>
                 </span>
-                <ArrowUpRight className="h-6 w-6 text-white/40 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-electric-300" />
+                <ArrowUpRight className="h-6 w-6 text-white/40 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-green-300" />
               </Link>
             ))}
           </nav>
@@ -174,7 +172,7 @@ export function Header() {
               rel="noopener noreferrer"
               className={buttonClasses({ variant: 'glass', size: 'xl', className: 'w-full' })}
             >
-              <MessageCircle className="h-5 w-5 text-[#25D366]" />
+              <MessageCircle className="h-5 w-5 text-green-300" />
               WhatsApp {WHATSAPP_DISPLAY}
             </a>
           </div>

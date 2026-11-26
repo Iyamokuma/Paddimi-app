@@ -11,13 +11,13 @@ export function Eyebrow({
     <p
       className={cn(
         'inline-flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-[0.22em]',
-        tone === 'dark' ? 'text-electric-300' : 'text-electric-600',
+        tone === 'dark' ? 'text-green-300' : 'text-green-600',
         className,
       )}
     >
       <span
         aria-hidden
-        className={cn('h-px w-6', tone === 'dark' ? 'bg-electric-300/70' : 'bg-electric-500/70')}
+        className={cn('h-px w-6', tone === 'dark' ? 'bg-green-300/70' : 'bg-green-500/70')}
       />
       {children}
     </p>

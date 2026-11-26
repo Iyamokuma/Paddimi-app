@@ -21,7 +21,7 @@ const legalLinks = [
 
 function FooterHeading({ children }: { children: React.ReactNode }) {
   return (
-    <h3 className="mb-5 font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-electric-300">
+    <h3 className="mb-5 font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-green-300">
       {children}
     </h3>
   )
@@ -30,8 +30,8 @@ function FooterHeading({ children }: { children: React.ReactNode }) {
 export function Footer() {
   return (
     <footer className="relative overflow-hidden bg-ink text-white print:hidden">
-      <div className="pointer-events-none absolute -left-40 top-0 h-[28rem] w-[28rem] rounded-full bg-electric-600/25 blur-[120px]" />
-      <div className="pointer-events-none absolute -right-32 bottom-20 h-[24rem] w-[24rem] rounded-full bg-indigo-500/20 blur-[120px]" />
+      <div className="pointer-events-none absolute -left-40 top-0 h-[28rem] w-[28rem] rounded-full bg-green-600/25 blur-[120px]" />
+      <div className="pointer-events-none absolute -right-32 bottom-20 h-[24rem] w-[24rem] rounded-full bg-brand-400/20 blur-[120px]" />
       <div className="pointer-events-none absolute inset-0 bg-grid opacity-60 mask-fade-b" />
       <div className="pointer-events-none absolute inset-0 bg-noise" />
 
@@ -46,7 +46,7 @@ export function Footer() {
 
             <div className="mt-8 max-w-sm rounded-3xl border-gradient glass-dark p-5">
               <div className="flex items-center gap-3">
-                <span className="relative flex h-11 w-11 items-center justify-center rounded-2xl bg-[#25D366] shadow-glow-green">
+                <span className="relative flex h-11 w-11 items-center justify-center rounded-2xl bg-green-600 shadow-glow-green">
                   <MessageCircle className="h-5 w-5" />
                   <span className="absolute -right-0.5 -top-0.5 h-3 w-3 rounded-full border-2 border-ink bg-green-300" />
                 </span>
@@ -72,7 +72,7 @@ export function Footer() {
             <ul className="space-y-3 text-sm">
               {serviceLinks.map((link) => (
                 <li key={link.to}>
-                  <Link to={link.to} className="text-white/65 transition-colors hover:text-electric-200">
+                  <Link to={link.to} className="text-white/65 transition-colors hover:text-green-200">
                     {link.label}
                   </Link>
                 </li>
@@ -87,7 +87,7 @@ export function Footer() {
                 <li key={service.id}>
                   <Link
                     to={`/affidavit?service=${service.id}`}
-                    className="text-white/65 transition-colors hover:text-electric-200"
+                    className="text-white/65 transition-colors hover:text-green-200"
                   >
                     {shortName(service.name)}
                   </Link>
@@ -101,7 +101,7 @@ export function Footer() {
             <ul className="space-y-3 text-sm">
               {legalLinks.map((link) => (
                 <li key={link.to}>
-                  <Link to={link.to} className="text-white/65 transition-colors hover:text-electric-200">
+                  <Link to={link.to} className="text-white/65 transition-colors hover:text-green-200">
                     {link.label}
                   </Link>
                 </li>

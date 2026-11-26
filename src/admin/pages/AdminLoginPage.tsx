@@ -19,7 +19,7 @@ function AuroraBackdrop() {
     <>
       <div className="pointer-events-none absolute inset-0 -z-10 bg-grid mask-radial" />
       <div className="pointer-events-none absolute inset-0 -z-10 bg-noise" />
-      <div className="pointer-events-none absolute -left-20 top-1/4 -z-10 h-80 w-80 animate-aurora rounded-full bg-violet-600/30 blur-3xl" />
+      <div className="pointer-events-none absolute -left-20 top-1/4 -z-10 h-80 w-80 animate-aurora rounded-full bg-brand-400/30 blur-3xl" />
       <div
         className="pointer-events-none absolute -right-16 bottom-0 -z-10 h-96 w-96 animate-aurora rounded-full bg-gold-400/20 blur-3xl"
         style={{ animationDelay: '-6s' }}

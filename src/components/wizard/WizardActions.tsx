@@ -66,7 +66,7 @@ export function WizardActions({
         <div className="hidden flex-1 lg:block" />
 
         {isLast ? (
-          <Button variant="electric" size="lg" onClick={onPay} disabled={payDisabled} className="shine-auto">
+          <Button variant="primary" size="lg" onClick={onPay} disabled={payDisabled} className="shine-auto">
             {submitting ? (
               <><Loader2 className="h-4 w-4 animate-spin" /> Processing…</>
             ) : (

@@ -39,17 +39,16 @@ Tokens, fonts and effect utilities live in `src/index.css` (Tailwind v4 `@theme`
 | Body & UI | Inter | `font-sans` |
 | Codes & labels | JetBrains Mono | `font-mono` |
 
-Colour: a deep-navy night palette (`ink`) lit by `electric` blue, with indigo `brand` tints for light surfaces. Gold stays in the logo and for "warning" states.
+Colour: two calm colours from the logo — plum (`brand`, logo purple ≈ `brand-600` #371f4e) and forest green (`green`, logo green ≈ `green-600` #0f6e4e) — on soft neutrals, with plum-black `ink` for dark surfaces. Plum carries primary buttons; green is the accent, success and WhatsApp colour. Gold appears only in the logo and "warning" states.
 
 Useful building blocks:
 
-- `buttonClasses({ variant, size })` — style a `<Link>` as a button (`light` = white pill on dark, `electric` = blue pill on light, plus `primary`, `glass`, `dark`, `whatsapp`, …)
-- `<Starfield>` — twinkling star canvas used behind dark headers (pauses off-screen, still frame for reduced motion)
-- `useScrollProgress(ref)` — writes a 0–1 scroll value to `--p` for scroll-linked CSS effects (the product tilt and word-by-word statement on the homepage)
+- `buttonClasses({ variant, size })` — style a `<Link>` as a button (`primary` = plum pill, `light` = white pill on dark, plus `glass`, `dark`, `whatsapp`, …)
+- `useScrollProgress(ref)` — writes a 0–1 scroll value to `--p` for scroll-linked CSS effects (the product-demo tilt and word-by-word statement on the homepage)
 - `<CodeInput>` — 4-box redemption-code entry
 - `<Reveal>` — fade-up on scroll (respects `prefers-reduced-motion`)
 - `<SectionHeading>` / `<Eyebrow>` — consistent section titles
-- Backgrounds: `bg-horizon` (homepage hero), `bg-aurora`, `bg-grid`, `bg-noise`; text: `text-gradient-sky`, `text-gradient-brand`
+- Backgrounds: `bg-horizon` (homepage hero), `bg-aurora`, `bg-grid`, `bg-noise`; text: `text-gradient-light`, `text-gradient-brand`
 
 The homepage search (`HeroCommand`) links into the wizards with `?service=<id>` and, for affidavits, `&state=<state>`.
 

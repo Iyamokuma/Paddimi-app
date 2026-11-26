@@ -25,8 +25,8 @@ const tones = {
   },
   dark: {
     box: 'border-white/15 bg-white/[0.04] text-white',
-    filled: 'border-electric-300/50 bg-white/10 text-electric-100',
-    active: 'border-electric-300 ring-4 ring-electric-300/20 shadow-glow-electric',
+    filled: 'border-green-300/50 bg-white/10 text-green-100',
+    active: 'border-green-300 ring-4 ring-green-300/20 shadow-glow-brand',
     placeholder: 'bg-white/25',
   },
 }

@@ -17,7 +17,7 @@ export function LegalSection({ title, children }: { title: string; children: Rea
     <section id={slugify(title)} data-toc={title} className="scroll-mt-28">
       <h2 className="flex items-baseline gap-3 text-xl font-semibold leading-snug text-foreground sm:text-2xl">
         {number && (
-          <span className="shrink-0 font-mono text-sm font-semibold text-electric-600">{number.padStart(2, '0')}</span>
+          <span className="shrink-0 font-mono text-sm font-semibold text-green-600">{number.padStart(2, '0')}</span>
         )}
         <span>{label}</span>
       </h2>
@@ -76,7 +76,7 @@ export function LegalLayout({
         <div className="grid items-start gap-6 lg:grid-cols-[270px_minmax(0,1fr)]">
           <aside className="sticky top-28 hidden self-start lg:block">
             <nav aria-label="On this page" className="max-h-[calc(100vh-8rem)] overflow-y-auto rounded-3xl border border-border bg-white p-5 shadow-soft">
-              <p className="flex items-center gap-2 font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-electric-600">
+              <p className="flex items-center gap-2 font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-green-600">
                 <List className="h-3.5 w-3.5" />
                 On this page
               </p>
@@ -101,7 +101,7 @@ export function LegalLayout({
           </aside>
 
           <article ref={articleRef} className="rounded-[2rem] border border-border bg-white p-6 shadow-lift sm:p-10 lg:p-12">
-            <p className="inline-flex items-center gap-2 rounded-full bg-electric-50 px-3.5 py-1.5 text-xs font-semibold text-electric-700 ring-1 ring-electric-200">
+            <p className="inline-flex items-center gap-2 rounded-full bg-green-50 px-3.5 py-1.5 text-xs font-semibold text-green-700 ring-1 ring-green-200">
               <CalendarClock className="h-3.5 w-3.5" />
               Last updated: {lastUpdated}
             </p>

@@ -23,10 +23,10 @@ function Row({ hidden }: { hidden?: boolean }) {
   )
 }
 
-/** Quiet, logo-cloud style marquee of every service — sits on the hero's pale horizon. */
+/** Quiet, logo-cloud style marquee of every service we offer. */
 export function ServiceTicker() {
   return (
-    <div aria-label="Services we offer" role="region" className="relative pb-14 sm:pb-20">
+    <div aria-label="Services we offer" role="region" className="relative pt-16 sm:pt-20">
       <p className="px-4 text-center font-mono text-[10px] uppercase tracking-[0.18em] text-ink/40 sm:text-[11px] sm:tracking-[0.24em]">
         Affidavits & notices for every life moment
       </p>

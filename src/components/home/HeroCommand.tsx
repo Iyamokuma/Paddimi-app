@@ -171,13 +171,13 @@ export function HeroCommand() {
   return (
     <div ref={rootRef} className="relative mx-auto w-full max-w-3xl text-left">
       {/* Soft halo behind the box */}
-      <div aria-hidden className="pointer-events-none absolute -inset-x-10 -inset-y-8 -z-10 rounded-[3rem] bg-electric-300/30 blur-3xl" />
+      <div aria-hidden className="pointer-events-none absolute -inset-x-10 -inset-y-8 -z-10 rounded-[3rem] bg-brand-300/25 blur-3xl" />
 
       <form
         onSubmit={onSubmit}
         role="search"
         aria-label="Find a service"
-        className="relative rounded-[1.75rem] border border-white/80 bg-white/70 p-2 shadow-[0_1px_0_rgb(255_255_255/0.9)_inset,0_30px_80px_-30px_rgb(18_40_140/0.55)] backdrop-blur-2xl backdrop-saturate-150"
+        className="relative rounded-[1.75rem] border border-white/80 bg-white/70 p-2 shadow-[0_1px_0_rgb(255_255_255/0.9)_inset,0_30px_80px_-30px_rgb(55_31_78/0.55)] backdrop-blur-2xl backdrop-saturate-150"
       >
         <div className="relative flex items-center gap-3 px-3 pb-1 pt-2.5 sm:px-4 sm:pt-3">
           <div className="relative min-w-0 flex-1">
@@ -213,7 +213,7 @@ export function HeroCommand() {
                 aria-hidden
                 className="pointer-events-none absolute inset-y-0 left-0 flex max-w-full items-center overflow-hidden whitespace-nowrap text-[15px] text-ink/40 sm:text-base"
               >
-                <span className="mr-px inline-block h-5 w-px animate-caret bg-electric-500" />
+                <span className="mr-px inline-block h-5 w-px animate-caret bg-brand-400" />
                 {typed}
               </span>
             )}
@@ -262,10 +262,10 @@ export function HeroCommand() {
                   }}
                   className={cn(
                     'flex h-8 items-center gap-1.5 rounded-full px-3 text-[13px] font-medium transition-all duration-300 sm:text-sm',
-                    on ? 'bg-white text-ink shadow-[0_2px_8px_-2px_rgb(3_6_26/0.18)]' : 'text-ink/55 hover:text-ink',
+                    on ? 'bg-white text-ink shadow-[0_2px_8px_-2px_rgb(18_10_27/0.18)]' : 'text-ink/55 hover:text-ink',
                   )}
                 >
-                  <option.icon className={cn('h-4 w-4', on ? 'text-electric-500' : '')} />
+                  <option.icon className={cn('h-4 w-4', on ? 'text-green-600' : '')} />
                   {option.label}
                 </button>
               )
@@ -274,7 +274,7 @@ export function HeroCommand() {
 
           {effectiveCategory === 'affidavit' && (
             <label className="relative flex h-10 cursor-pointer items-center gap-1.5 rounded-full bg-ink/[0.04] pl-3 pr-8 text-[13px] font-medium text-ink/80 ring-1 ring-ink/[0.06] transition hover:bg-ink/[0.08] sm:text-sm">
-              <MapPin className="h-4 w-4 text-electric-500" />
+              <MapPin className="h-4 w-4 text-green-600" />
               <span className="sr-only">State</span>
               <select
                 value={state}
@@ -290,7 +290,7 @@ export function HeroCommand() {
           )}
 
           <span className="hidden h-10 items-center gap-1.5 rounded-full bg-ink/[0.04] px-3 text-sm font-medium text-ink/60 ring-1 ring-ink/[0.06] md:flex">
-            <Zap className="h-3.5 w-3.5 fill-electric-300 text-electric-400" />
+            <Zap className="h-3.5 w-3.5 text-green-600" />
             {effectiveCategory === 'affidavit' ? AFFIDAVIT_TURNAROUND : NEWSPAPER_TURNAROUND}
           </span>
 
@@ -311,7 +311,7 @@ export function HeroCommand() {
               rel="noopener noreferrer"
               aria-label="Ask us on WhatsApp"
               title="Ask us on WhatsApp"
-              className="flex h-10 w-10 items-center justify-center rounded-full bg-ink/[0.04] text-ink/60 ring-1 ring-ink/[0.06] transition hover:bg-[#25D366] hover:text-white hover:ring-[#25D366]"
+              className="flex h-10 w-10 items-center justify-center rounded-full bg-ink/[0.04] text-ink/60 ring-1 ring-ink/[0.06] transition hover:bg-green-600 hover:text-white hover:ring-green-600"
             >
               <MessageCircle className="h-[18px] w-[18px]" />
             </a>
@@ -319,20 +319,20 @@ export function HeroCommand() {
               type="submit"
               aria-label={selected ? `Continue with ${selected.name}` : 'Continue'}
               className={cn(
-                'group/send relative flex h-11 items-center justify-center gap-2 rounded-full bg-gradient-to-b from-electric-400 to-electric-600 text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.3),0_10px_24px_-8px_rgb(53_99_245/0.8)] transition-all duration-300 ease-spring hover:-translate-y-0.5 hover:shadow-[inset_0_1px_0_rgb(255_255_255/0.3),0_14px_30px_-8px_rgb(53_99_245/0.95)]',
+                'group/send relative flex h-11 items-center justify-center gap-2 rounded-full bg-gradient-to-b from-brand-400 to-brand-600 text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.3),0_10px_24px_-8px_rgb(55_31_78/0.8)] transition-all duration-300 ease-spring hover:-translate-y-0.5 hover:shadow-[inset_0_1px_0_rgb(255_255_255/0.3),0_14px_30px_-8px_rgb(55_31_78/0.95)]',
                 selected ? 'px-5' : 'w-11',
               )}
             >
               {selected && <span className="text-sm font-semibold">Continue</span>}
               <ArrowRight className="h-[18px] w-[18px] transition-transform group-hover/send:translate-x-0.5" />
-              {selected && <span className="absolute inset-0 -z-10 animate-ping rounded-full bg-electric-400/40 [animation-iteration-count:2]" />}
+              {selected && <span className="absolute inset-0 -z-10 animate-ping rounded-full bg-brand-400/40 [animation-iteration-count:2]" />}
             </button>
           </div>
         </div>
       </form>
 
       {open && !selected && (
-        <div className="absolute inset-x-0 top-full z-40 mt-3 overflow-hidden rounded-3xl border border-ink/[0.06] bg-white shadow-[0_40px_80px_-24px_rgb(3_6_26/0.45)] animate-[fade-up_0.35s_var(--ease-spring)_both]">
+        <div className="absolute inset-x-0 top-full z-40 mt-3 overflow-hidden rounded-3xl border border-ink/[0.06] bg-white shadow-[0_40px_80px_-24px_rgb(18_10_27/0.45)] animate-[fade-up_0.35s_var(--ease-spring)_both]">
           <p className="flex items-center justify-between px-5 pb-1 pt-4 font-mono text-[10px] uppercase tracking-[0.2em] text-ink/40">
             <span>{trimmed ? 'Best matches' : category === 'affidavit' ? 'All affidavits' : 'Newspaper publications'}</span>
             <span className="hidden items-center gap-1 sm:flex">
@@ -357,13 +357,13 @@ export function HeroCommand() {
                     onMouseEnter={() => setActive(i)}
                     className={cn(
                       'flex cursor-pointer items-center gap-3 rounded-2xl px-3 py-2.5 transition-colors',
-                      i === active ? 'bg-electric-50' : 'hover:bg-ink/[0.03]',
+                      i === active ? 'bg-brand-50' : 'hover:bg-ink/[0.03]',
                     )}
                   >
                     <span
                       className={cn(
                         'flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ring-1 transition-colors',
-                        i === active ? 'bg-electric-500 text-white ring-electric-500' : 'bg-white text-electric-600 ring-ink/[0.08]',
+                        i === active ? 'bg-brand-500 text-white ring-brand-500' : 'bg-white text-brand-500 ring-ink/[0.08]',
                       )}
                     >
                       <Icon className="h-[18px] w-[18px]" />
@@ -394,9 +394,9 @@ export function HeroCommand() {
                     const custom = affidavitServices.find((s) => s.id === 'customized-affidavit')
                     if (custom) choose(custom)
                   }}
-                  className="flex items-center gap-3 rounded-2xl bg-electric-50 p-3 text-left ring-1 ring-electric-100 transition hover:ring-electric-300"
+                  className="flex items-center gap-3 rounded-2xl bg-brand-50 p-3 text-left ring-1 ring-brand-100 transition hover:ring-brand-300"
                 >
-                  <Sparkles className="h-5 w-5 shrink-0 text-electric-600" />
+                  <Sparkles className="h-5 w-5 shrink-0 text-brand-500" />
                   <span>
                     <span className="block text-sm font-semibold text-ink">Customized Affidavit</span>
                     <span className="block text-xs text-ink/55">Describe exactly what it should state</span>
@@ -406,9 +406,9 @@ export function HeroCommand() {
                   href={getWhatsAppLink(`Hello Paddimi, I need help with: ${trimmed}`)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-3 rounded-2xl bg-[#25D366]/10 p-3 ring-1 ring-[#25D366]/20 transition hover:ring-[#25D366]/50"
+                  className="flex items-center gap-3 rounded-2xl bg-green-600/10 p-3 ring-1 ring-green-600/20 transition hover:ring-green-600/50"
                 >
-                  <MessageCircle className="h-5 w-5 shrink-0 text-[#1EBE5A]" />
+                  <MessageCircle className="h-5 w-5 shrink-0 text-green-700" />
                   <span>
                     <span className="block text-sm font-semibold text-ink">Ask on WhatsApp</span>
                     <span className="block text-xs text-ink/55">We’ll tell you what you need</span>
@@ -434,11 +434,11 @@ export function HeroCommand() {
               className={cn(
                 'inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-[13px] font-medium transition-all duration-300',
                 selected?.id === id
-                  ? 'border-electric-300 bg-white text-electric-700 shadow-[0_6px_16px_-8px_rgb(53_99_245/0.6)]'
+                  ? 'border-brand-300 bg-white text-brand-600 shadow-[0_6px_16px_-8px_rgb(55_31_78/0.45)]'
                   : 'border-white/80 bg-white/50 text-ink/70 backdrop-blur hover:bg-white hover:text-ink',
               )}
             >
-              <Icon className="h-3.5 w-3.5 text-electric-500" />
+              <Icon className="h-3.5 w-3.5 text-green-500" />
               {label}
             </button>
           )
