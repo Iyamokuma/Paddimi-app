@@ -1,4 +1,5 @@
-import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
+import { SAMPLE_MODE } from './lib/sampleData'
 import { Layout } from './components/layout/Layout'
 import { HomePage } from './pages/HomePage'
 import { AffidavitRequestPage } from './pages/AffidavitRequestPage'
@@ -21,18 +22,28 @@ export default function App() {
     <BrowserRouter>
       <Routes>
         {/* Public site */}
-        <Route element={<Layout />}>
-          <Route index element={<HomePage />} />
-          <Route path="affidavit" element={<AffidavitRequestPage />} />
-          <Route path="newspaper" element={<NewspaperRequestPage />} />
-          <Route path="track" element={<TrackRequestPage />} />
-          <Route path="privacy" element={<PrivacyPolicyPage />} />
-          <Route path="terms" element={<TermsPage />} />
-          <Route path="*" element={<NotFoundPage />} />
-        </Route>
+        {SAMPLE_MODE ? (
+          // Demo link: only the sample backoffice — no public pages or checkout.
+          <>
+            <Route path="admin/login" element={<Navigate to="/admin" replace />} />
+            <Route path="*" element={<Navigate to="/admin" replace />} />
+          </>
+        ) : (
+          <>
+          <Route element={<Layout />}>
+            <Route index element={<HomePage />} />
+            <Route path="affidavit" element={<AffidavitRequestPage />} />
+            <Route path="newspaper" element={<NewspaperRequestPage />} />
+            <Route path="track" element={<TrackRequestPage />} />
+            <Route path="privacy" element={<PrivacyPolicyPage />} />
+            <Route path="terms" element={<TermsPage />} />
+            <Route path="*" element={<NotFoundPage />} />
+          </Route>
 
-        {/* Admin backoffice */}
-        <Route path="admin/login" element={<AdminLoginPage />} />
+          {/* Admin backoffice */}
+          <Route path="admin/login" element={<AdminLoginPage />} />
+          </>
+        )}
         <Route path="admin" element={<AdminGuard />}>
           <Route element={<AdminLayout />}>
             <Route index element={<AdminDashboardPage />} />

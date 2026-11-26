@@ -136,14 +136,14 @@ export function AdminLayout() {
         </div>
 
         {!isSupabaseConfigured && (
-          <p className="mt-3 rounded-xl bg-amber-50 px-3 py-2 text-xs text-amber-700">
-            Demo mode — connect Supabase for live data
+          <p className="mt-3 rounded-xl bg-brand-50 px-3 py-2 text-xs font-medium text-brand-600 ring-1 ring-brand-100">
+            Sample data · demo only
           </p>
         )}
 
         <div className="mt-4 px-2">
-          <p className="truncate text-sm font-medium text-foreground">{profile?.full_name ?? 'Admin'}</p>
-          <p className="truncate text-xs text-muted">{profile?.email}</p>
+          <p className="truncate text-sm font-medium text-foreground">{profile?.full_name ?? 'Paddimi Admin'}</p>
+          <p className="truncate text-xs text-muted">{profile?.email ?? 'Demo account'}</p>
         </div>
       </aside>
 

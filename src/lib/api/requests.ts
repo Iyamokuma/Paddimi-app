@@ -1,6 +1,7 @@
 import { getSecureDownloadUrl } from './notifications'
 import { getSupabase, isSupabaseConfigured } from '../supabase'
 import { getCustomerName } from '../customer'
+import { SAMPLE_MODE, getSampleRows, getSampleTimeline } from '../sampleData'
 import { generateRedemptionCode } from '../../data/services'
 import type { ServiceCategory, RequestStatus, TrackedRequest } from '../../types'
 import type { ServiceRequestRow, Database } from '../database.types'
@@ -242,12 +243,13 @@ export async function fetchAdminStats(options?: { fromDate?: string; toDate?: st
     paidCount: 0, pendingPaymentCount: 0, failedPaymentCount: 0,
   }
 
-  if (!isSupabaseConfigured) {
+  if (!isSupabaseConfigured && !SAMPLE_MODE) {
     return empty
   }
 
-  const sb = getSupabase()!
-  const { data, error } = await sb.from('service_requests').select('*')
+  const { data, error } = SAMPLE_MODE
+    ? { data: getSampleRows(), error: null }
+    : await getSupabase()!.from('service_requests').select('*')
 
   if (error || !data) return empty
 
@@ -326,6 +328,17 @@ export async function fetchAllRequests(filters?: {
   category?: string
   search?: string
 }): Promise<ServiceRequestRow[]> {
+  if (SAMPLE_MODE) {
+    const q = filters?.search?.toLowerCase() ?? ''
+    return getSampleRows().filter((r) =>
+      (!filters?.status || filters.status === 'all' || r.status === filters.status)
+      && (!filters?.category || filters.category === 'all' || r.category === filters.category)
+      && (!q
+        || r.redemption_code.toLowerCase().includes(q)
+        || r.service_name.toLowerCase().includes(q)
+        || (r.contact_email?.toLowerCase().includes(q) ?? false)
+        || getCustomerName(r.form_data as Record<string, unknown>).toLowerCase().includes(q)))
+  }
   if (!isSupabaseConfigured) {
     return []
   }
@@ -376,6 +389,7 @@ export async function fetchRequestById(id: string): Promise<ServiceRequestRow | 
 }
 
 export async function fetchRequestTimeline(requestId: string): Promise<TimelineRow[]> {
+  if (SAMPLE_MODE) return getSampleTimeline(requestId)
   if (!isSupabaseConfigured) return []
 
   const sb = getSupabase()!
@@ -484,6 +498,7 @@ export async function markRequestProcessing(id: string) {
 }
 
 export async function approveRequest(id: string) {
+  if (SAMPLE_MODE) throw new Error('This is a demo with sample data — changes are not saved.')
   if (!isSupabaseConfigured) throw new Error('Supabase not configured')
 
   const sb = getSupabase()!
@@ -505,6 +520,7 @@ export async function approveRequest(id: string) {
 const MAX_UPLOAD_BYTES = 25 * 1024 * 1024 // 25MB
 
 export async function uploadCompletedDocument(requestId: string, file: File): Promise<string> {
+  if (SAMPLE_MODE) throw new Error('This is a demo with sample data — uploads are disabled.')
   if (!isSupabaseConfigured) throw new Error('Supabase not configured')
 
   if (file.size > MAX_UPLOAD_BYTES) {
