@@ -9,6 +9,7 @@ export type ButtonVariant =
   | 'glass'
   | 'dark'
   | 'whatsapp'
+  | 'success'
 
 export type ButtonSize = 'sm' | 'md' | 'lg' | 'xl'
 
@@ -41,6 +42,7 @@ const variants: Record<ButtonVariant, string> = {
     'hover:bg-ink-3',
   ].join(' '),
   whatsapp: 'bg-[#25D366] text-white shadow-glow-green hover:bg-[#1EBE5A]',
+  success: 'bg-gradient-to-b from-green-300 to-green-400 text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.25),0_12px_28px_-12px_rgb(61_148_112/0.8)] hover:from-green-300 hover:to-green-300',
 }
 
 const sizes: Record<ButtonSize, string> = {
