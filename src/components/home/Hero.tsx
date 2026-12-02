@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
 import { HeroCommand } from './HeroCommand'
+import { AFFIDAVIT_TURNAROUND } from '../../data/services'
 
 export function Hero() {
   return (
@@ -27,9 +28,11 @@ export function Hero() {
           className="mx-auto mt-8 max-w-4xl animate-blur-in text-[3rem] font-medium leading-[0.98] tracking-[-0.026em] text-balance sm:mt-10 sm:text-7xl lg:text-[5.5rem]"
           style={{ animationDelay: '90ms' }}
         >
-          Sworn affidavits,
+          Your affidavit,
           <br />
-          <span className="accent text-gradient-light">without the queue</span>
+          <span className="accent text-gradient-light">
+            ready in <span className="whitespace-nowrap">{AFFIDAVIT_TURNAROUND}</span>
+          </span>
         </h1>
 
         <p
